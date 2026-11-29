@@ -5,7 +5,7 @@
     "lat": 51.0162,
     "lon": 14.4398
   },
-  "computed_at_local": "2026-11-29T08:18:21.031572+01:00",
+  "computed_at_local": "2026-11-29T17:25:53.364592+01:00",
   "alerts": [
     {
       "id": "storm",
@@ -35,11 +35,11 @@
       "id": "wind",
       "name": "Silný vítr",
       "icon": "🌬️",
-      "level": "yellow",
-      "rank": 1,
-      "headline": "zesílený vítr",
+      "level": "orange",
+      "rank": 2,
+      "headline": "silný vítr",
       "reasons": [
-        "modelový konsenzus nárazů do 12 h ~59 km/h"
+        "modelový konsenzus nárazů do 12 h ~65 km/h"
       ],
       "confidence": "medium"
     },
@@ -65,7 +65,7 @@
       "rank": 0,
       "headline": "bez zvýšeného rizika",
       "reasons": [
-        "modelový konsenzus maxima do 12 h ~0.3 °C"
+        "modelový konsenzus maxima do 12 h ~-0.7 °C"
       ],
       "confidence": "medium"
     },
@@ -73,11 +73,11 @@
       "id": "frost",
       "name": "Mráz",
       "icon": "❄️",
-      "level": "red",
-      "rank": 3,
-      "headline": "silný mráz",
+      "level": "orange",
+      "rank": 2,
+      "headline": "riziko mrazu",
       "reasons": [
-        "nejnižší modelový scénář do 12 h ~-5.9 °C"
+        "nejnižší modelový scénář do 12 h ~-2.3 °C"
       ],
       "confidence": "medium",
       "note": "Později se práh upraví podle lokální chladové predispozice NH-REF."
@@ -87,48 +87,38 @@
     "models": [
       {
         "name": "ICON-D2",
-        "ok": true,
-        "max_temp_12h": -0.4,
-        "min_temp_12h": -5.9,
-        "max_precip_1h_12h": 0.0,
-        "precip_sum_6h": 0.0,
-        "max_gust_12h": 38.5,
-        "max_cape_12h": 0.0
+        "ok": false,
+        "error": "<urlopen error _ssl.c:994: The handshake operation timed out>"
       },
       {
         "name": "ALADIN",
-        "ok": true,
-        "max_temp_12h": -0.0,
-        "min_temp_12h": -4.1,
-        "max_precip_1h_12h": 0.0,
-        "precip_sum_6h": 0.0,
-        "max_gust_12h": 55.8,
-        "max_cape_12h": 0.0
+        "ok": false,
+        "error": "<urlopen error _ssl.c:994: The handshake operation timed out>"
       },
       {
         "name": "ECMWF",
         "ok": true,
-        "max_temp_12h": 0.3,
-        "min_temp_12h": -5.0,
+        "max_temp_12h": -0.7,
+        "min_temp_12h": -2.3,
         "max_precip_1h_12h": 0.0,
         "precip_sum_6h": 0.0,
-        "max_gust_12h": 59.4,
+        "max_gust_12h": 64.8,
         "max_cape_12h": 0.0
       }
     ],
     "rain": {
-      "rain_7d_mm": 2.7,
+      "rain_7d_mm": 2.5,
       "rain_14d_mm": 35.9,
       "rain_30d_mm": 45.0,
-      "latest_observation_utc": "2026-11-29T02:50:00+00:00",
+      "latest_observation_utc": "2026-11-29T11:50:00+00:00",
       "interval_counts": {
-        "7": 928,
-        "14": 1864,
-        "30": 4252
+        "7": 927,
+        "14": 1863,
+        "30": 4251
       },
       "coverage_fraction": {
-        "7": 0.921,
-        "14": 0.925,
+        "7": 0.92,
+        "14": 0.924,
         "30": 0.984
       }
     },
@@ -143,54 +133,54 @@
       "ok": true,
       "provider": "RainViewer",
       "latest": {
-        "time_unix": 1795936200,
-        "time_local": "2026-11-29T08:10:00+01:00",
+        "time_unix": 1795969200,
+        "time_local": "2026-11-29T17:20:00+01:00",
         "max_dbz": {
           "10km": -32,
           "25km": -32,
-          "50km": 24
+          "50km": -32
         },
         "nearest_35dbz_km": null
       },
       "trend_30m": "unknown",
       "frames": [
         {
-          "time_unix": 1795934400,
-          "time_local": "2026-11-29T07:40:00+01:00",
+          "time_unix": 1795967400,
+          "time_local": "2026-11-29T16:50:00+01:00",
           "max_dbz": {
             "10km": -32,
             "25km": -32,
-            "50km": 11
+            "50km": -32
           },
           "nearest_35dbz_km": null
         },
         {
-          "time_unix": 1795935000,
-          "time_local": "2026-11-29T07:50:00+01:00",
+          "time_unix": 1795968000,
+          "time_local": "2026-11-29T17:00:00+01:00",
           "max_dbz": {
             "10km": -32,
             "25km": -32,
-            "50km": -4
+            "50km": -32
           },
           "nearest_35dbz_km": null
         },
         {
-          "time_unix": 1795935600,
-          "time_local": "2026-11-29T08:00:00+01:00",
+          "time_unix": 1795968600,
+          "time_local": "2026-11-29T17:10:00+01:00",
           "max_dbz": {
             "10km": -32,
             "25km": -32,
-            "50km": 19
+            "50km": -32
           },
           "nearest_35dbz_km": null
         },
         {
-          "time_unix": 1795936200,
-          "time_local": "2026-11-29T08:10:00+01:00",
+          "time_unix": 1795969200,
+          "time_local": "2026-11-29T17:20:00+01:00",
           "max_dbz": {
             "10km": -32,
             "25km": -32,
-            "50km": 24
+            "50km": -32
           },
           "nearest_35dbz_km": null
         }
@@ -201,10 +191,10 @@
       "provider": "ČHMÚ CAP",
       "active_for_point": [],
       "inspected_files": [
+        "alert_cap_50_290930.xml",
         "alert_cap_50_280908.xml",
         "alert_cap_50_271900.xml",
-        "alert_cap_50_271120.xml",
-        "alert_cap_50_260906.xml"
+        "alert_cap_50_271120.xml"
       ]
     },
     "lightning": {
@@ -227,7 +217,7 @@
         "lat": 51.0162,
         "lon": 14.4398
       },
-      "computed_at_utc": "2026-11-28T14:29:18.728849+00:00",
+      "computed_at_utc": "2026-11-29T14:31:14.899343+00:00",
       "quality_status": "operational_local_drought_v1",
       "state": {
         "rank": 0,
@@ -243,50 +233,50 @@
       "background": {
         "provider": "Open-Meteo historical Best Match / ERA5-family background",
         "spatial_note": "Background soil-moisture field is kilometre-scale to ~9 km, so Sentinel and terrain layers provide the local refinement.",
-        "period_start": "2025-11-22",
-        "period_end": "2026-11-26",
+        "period_start": "2025-11-23",
+        "period_end": "2026-11-27",
         "data_age_days": 2,
         "windows": {
           "7": {
             "days": 7,
-            "precip_mm": 12.1,
-            "et0_mm": 2.2,
-            "p_minus_et0_mm": 9.9,
+            "precip_mm": 6.4,
+            "et0_mm": 2.3,
+            "p_minus_et0_mm": 4.1,
             "record_days": 7
           },
           "14": {
             "days": 14,
-            "precip_mm": 31.7,
-            "et0_mm": 6.5,
-            "p_minus_et0_mm": 25.2,
+            "precip_mm": 34.0,
+            "et0_mm": 6.2,
+            "p_minus_et0_mm": 27.8,
             "record_days": 14
           },
           "30": {
             "days": 30,
-            "precip_mm": 46.9,
-            "et0_mm": 14.8,
-            "p_minus_et0_mm": 32.1,
+            "precip_mm": 46.7,
+            "et0_mm": 14.3,
+            "p_minus_et0_mm": 32.4,
             "record_days": 30
           }
         },
         "latest_soil": {
           "surface_m3m3": 0.324,
-          "rootzone_0_100cm_m3m3": 0.2763,
-          "surface_percentile_1y": 53.0,
-          "rootzone_percentile_1y": 51.6
+          "rootzone_0_100cm_m3m3": 0.2764,
+          "surface_percentile_1y": 53.2,
+          "rootzone_percentile_1y": 51.9
         }
       },
       "chmi_local_rain": {
-        "latest_observation_utc": "2026-11-28T10:50:00+00:00",
+        "latest_observation_utc": "2026-11-29T11:50:00+00:00",
         "coverage_fraction": {
-          "7": 0.92,
-          "14": 0.927,
-          "30": 0.985
+          "7": 0.931,
+          "14": 0.93,
+          "30": 0.987
         },
         "rain_mm": {
-          "7": 5.7,
+          "7": 2.5,
           "14": 35.9,
-          "30": 45.9
+          "30": 45.0
         }
       },
       "sentinel_local_landscape": {
@@ -317,8 +307,8 @@
     },
     "radar_nowcast": {
       "ok": true,
-      "computed_at_utc": "2026-11-29T07:17:54.957361Z",
-      "age_min": 0.6,
+      "computed_at_utc": "2026-11-29T16:25:15.498242Z",
+      "age_min": 1.7,
       "relation": "bez_srazek_v_dosahu",
       "confidence": "medium",
       "nearest_precip_km": null,
@@ -329,16 +319,16 @@
       "ok": true,
       "provider": "ČHMÚ OpenData / CZRAD",
       "status": "operational",
-      "computed_at_utc": "2026-11-29T07:18:16.108656Z",
-      "latest_observed_at_utc": "2026-11-29T07:15:00Z",
+      "computed_at_utc": "2026-11-29T16:25:47.587811Z",
+      "latest_observed_at_utc": "2026-11-29T16:25:00Z",
       "max_age_min": 20.0,
       "products": {
         "maxz": {
           "ok": true,
           "product": "maxz",
-          "source_file": "T_PABV23_C_OKPR_20261129071500.hdf",
-          "observed_at_utc": "2026-11-29T07:15:00Z",
-          "age_min": 3.2,
+          "source_file": "T_PABV23_C_OKPR_20261129162500.hdf",
+          "observed_at_utc": "2026-11-29T16:25:00Z",
+          "age_min": 0.7,
           "quantity": "DBZH",
           "grid_shape": [
             378,
@@ -364,9 +354,9 @@
         "pseudocappi2km": {
           "ok": true,
           "product": "pseudocappi2km",
-          "source_file": "T_PANV23_C_OKPR_20261129071500.hdf",
-          "observed_at_utc": "2026-11-29T07:15:00Z",
-          "age_min": 3.3,
+          "source_file": "T_PANV23_C_OKPR_20261129162500.hdf",
+          "observed_at_utc": "2026-11-29T16:25:00Z",
+          "age_min": 0.8,
           "quantity": "DBZH",
           "grid_shape": [
             378,
@@ -394,7 +384,7 @@
     "chmi_radar_forecast": {
       "ok": true,
       "provider": "ČHMÚ OpenData / CZRAD COTREC",
-      "age_min": 3.5,
+      "age_min": 1.9,
       "chmi_arrival_lead_min": null,
       "chmi_strong_arrival_lead_min": null,
       "peak_dbz_25km_next60": null,
@@ -406,5 +396,5 @@
   },
   "method_note": "Deterministic local rules first; AI may explain these outputs but does not invent the warning state. Thresholds will be calibrated against the local archive over time.",
   "safety_note": "This is an experimental local observatory, not a replacement for official emergency warnings.",
-  "_fingerprint": "fcd77e04c91ae5bec822f28c30930c57d095873422323190f32a9acfe94ed6f7"
+  "_fingerprint": "a6694595864a57a8d4036a60024d4f17d6232a2ce6aeaec83aaa4f27667a25d6"
 }
