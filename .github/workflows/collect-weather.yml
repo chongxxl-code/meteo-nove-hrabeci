@@ -32,7 +32,6 @@ on:
 
 permissions:
   contents: write
-  actions: write
 
 concurrency:
   group: meteo-weather-writer
@@ -84,8 +83,6 @@ jobs:
       - name: Build collector health status
         run: python scripts/build_health_status.py
       - name: Commit collected forecast, observations and health data
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           set -e
           git config user.name "github-actions[bot]"
@@ -121,7 +118,6 @@ jobs:
 
           for attempt in 1 2 3; do
             if git pull --rebase origin main && git push; then
-              gh workflow run deploy-pages.yml --ref main || echo "Pages dispatch failed; fallback remains enabled."
               exit 0
             fi
 

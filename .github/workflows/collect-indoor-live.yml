@@ -186,26 +186,6 @@ jobs:
             return 1
           }
 
-          # While the live session is healthy, recover missed forecast cron events.
-          # No duplicate dispatch if a forecast job is already pending/running.
-          maybe_refresh_weather() {
-            local age active
-            if ! age="$(python -c 'import json, datetime as d; t=d.datetime.fromisoformat(json.load(open("data/status.json"))["collected_at_utc"].replace("Z","+00:00")); print(int((d.datetime.now(d.timezone.utc)-t).total_seconds()/60))')"; then
-              echo "Forecast freshness unavailable; leaving recovery to cron."
-              return 0
-            fi
-            if [ "${age}" -lt 195 ]; then
-              return 0
-            fi
-            if ! active="$(gh run list --workflow collect-weather.yml --branch main --limit 10 --json status --jq '[.[] | select(.status != "completed")] | length')"; then
-              echo "Forecast run status unavailable; avoiding duplicate dispatch."
-              return 0
-            fi
-            if [ "${active}" = "0" ]; then
-              gh workflow run collect-weather.yml --ref main || echo "Forecast recovery dispatch failed."
-            fi
-          }
-
           # 48 cycles keep one authenticated session alive for roughly 5.5 hours.
           # A session-limit response stops this job immediately instead of hammering login.
           for cycle in $(seq 1 48); do
@@ -228,19 +208,7 @@ jobs:
             if [ "${rc}" -ne 0 ]; then
               exit "${rc}"
             fi
-            if [ $(( (cycle - 1) % 6 )) -eq 0 ]; then
-              maybe_refresh_weather
-            fi
             if [ "${cycle}" -lt 48 ]; then
               sleep 420
-            else
-              # Hand off only after a normal full-length session; do not loop
-              # on session-limit errors or early failures. The shared concurrency
-              # group prevents simultaneous EMOS logins. Cron remains a fallback.
-              if gh workflow run collect-indoor-live.yml --ref main; then
-                echo "Requested next EMOS session before this runner exits."
-              else
-                echo "EMOS handoff failed; scheduled recovery remains enabled."
-              fi
             fi
           done
