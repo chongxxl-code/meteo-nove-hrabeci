@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at_utc": "2026-12-07T08:55:58.724345Z",
+  "generated_at_utc": "2026-12-08T02:34:11.463753Z",
   "status": "evaluation_ready",
   "mode": "shadow_only",
   "model": "google_weathernext2_ensemble",
@@ -21,19 +21,19 @@
     "warning": "Native WeatherNext 2 does not resolve the true continuous nightly minimum. Do not treat native-night samples as an interpolated hourly minimum."
   },
   "coverage": {
-    "forecast_runs": 69,
-    "matched_cases": 336,
-    "operational_cases": 246,
-    "retrospective_only_cases": 90,
+    "forecast_runs": 70,
+    "matched_cases": 340,
+    "operational_cases": 249,
+    "retrospective_only_cases": 91,
     "operational_night_native_cases": 122,
-    "sohland_temperature_observations": 15732,
-    "chmi_temperature_observations": 14868
+    "sohland_temperature_observations": 15822,
+    "chmi_temperature_observations": 14910
   },
   "overall_operational_temperature": {
-    "n": 246,
+    "n": 249,
     "enough_data": true,
-    "mae_c": 1.308,
-    "bias_c": -0.372
+    "mae_c": 1.303,
+    "bias_c": -0.379
   },
   "overall_operational_night_native": {
     "n": 122,
@@ -42,19 +42,19 @@
     "bias_c": -0.136
   },
   "overall_operational_frost_probability": {
-    "n": 246,
+    "n": 249,
     "enough_data": true,
     "observed_frost_events": 87,
-    "brier_score": 0.106,
-    "accuracy_at_50pct": 0.858
+    "brier_score": 0.1077,
+    "accuracy_at_50pct": 0.855
   },
   "lead_hours": {
     "6": {
       "retrospective_model_lead": {
-        "n": 69,
+        "n": 70,
         "enough_data": true,
-        "mae_c": 1.779,
-        "bias_c": -0.027
+        "mae_c": 1.757,
+        "bias_c": -0.029
       },
       "operational": {
         "n": 0,
@@ -107,16 +107,16 @@
     },
     "24": {
       "retrospective_model_lead": {
-        "n": 68,
+        "n": 69,
         "enough_data": true,
-        "mae_c": 1.302,
-        "bias_c": -0.435
+        "mae_c": 1.297,
+        "bias_c": -0.442
       },
       "operational": {
-        "n": 68,
+        "n": 69,
         "enough_data": true,
-        "mae_c": 1.302,
-        "bias_c": -0.435
+        "mae_c": 1.297,
+        "bias_c": -0.442
       },
       "operational_night_native_samples": {
         "n": 32,
@@ -125,26 +125,26 @@
         "bias_c": -0.161
       },
       "frost_probability_operational": {
-        "n": 68,
+        "n": 69,
         "enough_data": true,
         "observed_frost_events": 22,
-        "brier_score": 0.0926,
-        "accuracy_at_50pct": 0.882
+        "brier_score": 0.0947,
+        "accuracy_at_50pct": 0.884
       },
       "note": "Operational metrics include only forecasts already available before their valid time. Retrospective model-lead metrics are kept separate and must not be presented as operational skill."
     },
     "48": {
       "retrospective_model_lead": {
-        "n": 66,
+        "n": 67,
         "enough_data": true,
-        "mae_c": 1.288,
-        "bias_c": -0.318
+        "mae_c": 1.278,
+        "bias_c": -0.323
       },
       "operational": {
-        "n": 66,
+        "n": 67,
         "enough_data": true,
-        "mae_c": 1.288,
-        "bias_c": -0.318
+        "mae_c": 1.278,
+        "bias_c": -0.323
       },
       "operational_night_native_samples": {
         "n": 31,
@@ -153,26 +153,26 @@
         "bias_c": -0.017
       },
       "frost_probability_operational": {
-        "n": 66,
+        "n": 67,
         "enough_data": true,
         "observed_frost_events": 22,
-        "brier_score": 0.1023,
-        "accuracy_at_50pct": 0.864
+        "brier_score": 0.1026,
+        "accuracy_at_50pct": 0.866
       },
       "note": "Operational metrics include only forecasts already available before their valid time. Retrospective model-lead metrics are kept separate and must not be presented as operational skill."
     },
     "72": {
       "retrospective_model_lead": {
-        "n": 64,
+        "n": 65,
         "enough_data": true,
         "mae_c": 1.152,
-        "bias_c": -0.32
+        "bias_c": -0.332
       },
       "operational": {
-        "n": 64,
+        "n": 65,
         "enough_data": true,
         "mae_c": 1.152,
-        "bias_c": -0.32
+        "bias_c": -0.332
       },
       "operational_night_native_samples": {
         "n": 30,
@@ -181,16 +181,84 @@
         "bias_c": -0.145
       },
       "frost_probability_operational": {
-        "n": 64,
+        "n": 65,
         "enough_data": true,
         "observed_frost_events": 21,
-        "brier_score": 0.1019,
-        "accuracy_at_50pct": 0.859
+        "brier_score": 0.1061,
+        "accuracy_at_50pct": 0.846
       },
       "note": "Operational metrics include only forecasts already available before their valid time. Retrospective model-lead metrics are kept separate and must not be presented as operational skill."
     }
   },
   "recent_cases": [
+    {
+      "model": "google_weathernext2_ensemble_mean_shadow",
+      "model_run_initialization_utc": "2026-12-07T12:00:00Z",
+      "model_run_available_utc": "2026-12-07T22:27:48Z",
+      "target_at_utc": "2026-12-07T18:00:00Z",
+      "model_lead_h": 6,
+      "operational_lead_h_at_availability": -4.46,
+      "operationally_scoreable": false,
+      "forecast_c": -0.72,
+      "observed_c": -0.5,
+      "error_c": -0.22,
+      "frost_probability": 0.9062,
+      "night_native_sample": true,
+      "verification_source": "dwd_sohland_10min",
+      "station": "Sohland/Spree",
+      "station_distance_km": 4.89
+    },
+    {
+      "model": "google_weathernext2_ensemble_mean_shadow",
+      "model_run_initialization_utc": "2026-12-06T12:00:00Z",
+      "model_run_available_utc": "2026-12-06T22:25:17Z",
+      "target_at_utc": "2026-12-07T12:00:00Z",
+      "model_lead_h": 24,
+      "operational_lead_h_at_availability": 13.58,
+      "operationally_scoreable": true,
+      "forecast_c": -0.159,
+      "observed_c": 0.8,
+      "error_c": -0.959,
+      "frost_probability": 0.4844,
+      "night_native_sample": false,
+      "verification_source": "dwd_sohland_10min",
+      "station": "Sohland/Spree",
+      "station_distance_km": 4.89
+    },
+    {
+      "model": "google_weathernext2_ensemble_mean_shadow",
+      "model_run_initialization_utc": "2026-12-05T12:00:00Z",
+      "model_run_available_utc": "2026-12-05T22:32:50Z",
+      "target_at_utc": "2026-12-07T12:00:00Z",
+      "model_lead_h": 48,
+      "operational_lead_h_at_availability": 37.45,
+      "operationally_scoreable": true,
+      "forecast_c": 0.141,
+      "observed_c": 0.8,
+      "error_c": -0.659,
+      "frost_probability": 0.3438,
+      "night_native_sample": false,
+      "verification_source": "dwd_sohland_10min",
+      "station": "Sohland/Spree",
+      "station_distance_km": 4.89
+    },
+    {
+      "model": "google_weathernext2_ensemble_mean_shadow",
+      "model_run_initialization_utc": "2026-12-04T12:00:00Z",
+      "model_run_available_utc": "2026-12-04T22:23:04Z",
+      "target_at_utc": "2026-12-07T12:00:00Z",
+      "model_lead_h": 72,
+      "operational_lead_h_at_availability": 61.62,
+      "operationally_scoreable": true,
+      "forecast_c": -0.322,
+      "observed_c": 0.8,
+      "error_c": -1.122,
+      "frost_probability": 0.6094,
+      "night_native_sample": false,
+      "verification_source": "dwd_sohland_10min",
+      "station": "Sohland/Spree",
+      "station_distance_km": 4.89
+    },
     {
       "model": "google_weathernext2_ensemble_mean_shadow",
       "model_run_initialization_utc": "2026-12-06T12:00:00Z",
@@ -1479,74 +1547,6 @@
       "error_c": -0.922,
       "frost_probability": 1.0,
       "night_native_sample": false,
-      "verification_source": "dwd_sohland_10min",
-      "station": "Sohland/Spree",
-      "station_distance_km": 4.89
-    },
-    {
-      "model": "google_weathernext2_ensemble_mean_shadow",
-      "model_run_initialization_utc": "2026-11-26T12:00:00Z",
-      "model_run_available_utc": "2026-11-26T22:45:15Z",
-      "target_at_utc": "2026-11-27T12:00:00Z",
-      "model_lead_h": 24,
-      "operational_lead_h_at_availability": 13.25,
-      "operationally_scoreable": true,
-      "forecast_c": -2.822,
-      "observed_c": -1.9,
-      "error_c": -0.922,
-      "frost_probability": 1.0,
-      "night_native_sample": false,
-      "verification_source": "dwd_sohland_10min",
-      "station": "Sohland/Spree",
-      "station_distance_km": 4.89
-    },
-    {
-      "model": "google_weathernext2_ensemble_mean_shadow",
-      "model_run_initialization_utc": "2026-11-25T12:00:00Z",
-      "model_run_available_utc": "2026-11-25T22:31:31Z",
-      "target_at_utc": "2026-11-27T12:00:00Z",
-      "model_lead_h": 48,
-      "operational_lead_h_at_availability": 37.47,
-      "operationally_scoreable": true,
-      "forecast_c": -2.48,
-      "observed_c": -1.9,
-      "error_c": -0.58,
-      "frost_probability": 1.0,
-      "night_native_sample": false,
-      "verification_source": "dwd_sohland_10min",
-      "station": "Sohland/Spree",
-      "station_distance_km": 4.89
-    },
-    {
-      "model": "google_weathernext2_ensemble_mean_shadow",
-      "model_run_initialization_utc": "2026-11-24T12:00:00Z",
-      "model_run_available_utc": "2026-11-24T22:23:18Z",
-      "target_at_utc": "2026-11-27T12:00:00Z",
-      "model_lead_h": 72,
-      "operational_lead_h_at_availability": 61.61,
-      "operationally_scoreable": true,
-      "forecast_c": -2.281,
-      "observed_c": -1.9,
-      "error_c": -0.381,
-      "frost_probability": 1.0,
-      "night_native_sample": false,
-      "verification_source": "dwd_sohland_10min",
-      "station": "Sohland/Spree",
-      "station_distance_km": 4.89
-    },
-    {
-      "model": "google_weathernext2_ensemble_mean_shadow",
-      "model_run_initialization_utc": "2026-11-27T00:00:00Z",
-      "model_run_available_utc": "2026-11-27T10:19:45Z",
-      "target_at_utc": "2026-11-27T06:00:00Z",
-      "model_lead_h": 6,
-      "operational_lead_h_at_availability": -4.33,
-      "operationally_scoreable": false,
-      "forecast_c": -3.136,
-      "observed_c": -2.2,
-      "error_c": -0.936,
-      "frost_probability": 1.0,
-      "night_native_sample": true,
       "verification_source": "dwd_sohland_10min",
       "station": "Sohland/Spree",
       "station_distance_km": 4.89
