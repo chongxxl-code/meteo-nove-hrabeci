@@ -1,57 +1,89 @@
 {
   "schema": 4,
-  "collected_at_utc": "2026-12-07T22:47:33.185950Z",
-  "collected_at_local": "2026-12-07T23:47:33.185950+01:00",
-  "total_snapshots": 477,
+  "collected_at_utc": "2026-12-08T10:53:00.769548Z",
+  "collected_at_local": "2026-12-08T11:53:00.769548+01:00",
+  "total_snapshots": 478,
   "archive_file": "data/archive/2026-12.jsonl",
   "models": {
     "dwd": {
       "ok": true,
-      "temperature_2m": -3.7
+      "temperature_2m": -0.6
     },
     "chmi": {
       "ok": true,
-      "temperature_2m": -3.0
+      "temperature_2m": -0.7
     },
     "ec": {
       "ok": true,
-      "temperature_2m": -3.2
+      "temperature_2m": -1.0
     }
   },
   "current": {
-    "time": "2026-12-07T23:45",
+    "time": "2026-12-08T11:45",
     "interval": 900,
-    "temperature_2m": -0.6,
-    "relative_humidity_2m": 99,
-    "dew_point_2m": -0.8,
+    "temperature_2m": 2.5,
+    "relative_humidity_2m": 94,
+    "dew_point_2m": 1.6,
     "precipitation": 0.0,
-    "cloud_cover": 100,
-    "pressure_msl": 1035.2,
-    "wind_speed_10m": 10.4,
-    "wind_direction_10m": 250,
-    "wind_gusts_10m": 20.5,
-    "weather_code": 3
+    "cloud_cover": 99,
+    "pressure_msl": 1026.3,
+    "wind_speed_10m": 19.1,
+    "wind_direction_10m": 266,
+    "wind_gusts_10m": 39.2,
+    "weather_code": 53
   },
   "observations": {
     "dwd": {
       "tu": {
-        "ok": false,
-        "error": "{\"message\": \"No sufficiently fresh DWD station found\", \"max_age_hours\": 12, \"nearest_listed_station\": {\"station_id\": \"06129\", \"station_name\": \"Sohland/Spree\", \"distance_km\": 4.89, \"observed_at_utc\": \"2026-12-06T23:00:00Z\", \"age_hours\": 23.8}, \"stale_examples\": [{\"station_id\": \"06129\", \"station_name\": \"Sohland/Spree\", \"distance_km\": 4.89, \"observed_at_utc\": \"2026-12-06T23:00:00Z\", \"age_hours\": 23.8}, {\"station_id\": \"00314\", \"station_name\": \"Kubschütz, Kr. Bautzen\", \"distance_km\": 16.65, \"observed_at_utc\": \"2026-12-06T23:00:00Z\", \"age_hours\": 23.8}, {\"station_id\": \"02985\", \"station_name\": \"Lichtenhain-Mittelndorf\", \"distance_km\": 18.31, \"observed_at_utc\": \"2026-12-06T23:00:00Z\", \"age_hours\": 23.8}, {\"station_id\": \"02252\", \"station_name\": \"Bertsdorf-Hörnitz\", \"distance_km\": 25.06, \"observed_at_utc\": \"2026-12-06T23:00:00Z\", \"age_hours\": 23.8}, {\"station_id\": \"01684\", \"station_name\": \"Görlitz\", \"distance_km\": 39.19, \"observed_at_utc\": \"2026-12-06T23:00:00Z\", \"age_hours\": 23.8}], \"last_error\": \"None\"}"
+        "provider": "DWD CDC",
+        "element": "tu",
+        "station_id": "06129",
+        "station_name": "Sohland/Spree",
+        "latitude": 51.0594,
+        "longitude": 14.4266,
+        "elevation_m": 291.0,
+        "distance_km": 4.89,
+        "source_url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/air_temperature/recent/stundenwerte_TU_06129_akt.zip",
+        "age_hours": 11.9,
+        "nearest_listed_station": {
+          "station_id": "06129",
+          "station_name": "Sohland/Spree",
+          "distance_km": 4.89,
+          "observed_at_utc": "2026-12-07T23:00:00Z",
+          "age_hours": 11.9
+        },
+        "observed_at_utc": "2026-12-07T23:00:00Z",
+        "temperature_c": -0.2,
+        "relative_humidity_pct": 95.0
       },
       "rr": {
-        "ok": false,
-        "error": "{\"message\": \"No sufficiently fresh DWD station found\", \"max_age_hours\": 12, \"nearest_listed_station\": {\"station_id\": \"06129\", \"station_name\": \"Sohland/Spree\", \"distance_km\": 4.89, \"observed_at_utc\": \"2026-12-06T23:00:00Z\", \"age_hours\": 23.8}, \"stale_examples\": [{\"station_id\": \"06129\", \"station_name\": \"Sohland/Spree\", \"distance_km\": 4.89, \"observed_at_utc\": \"2026-12-06T23:00:00Z\", \"age_hours\": 23.8}, {\"station_id\": \"07337\", \"station_name\": \"Dürrhennersdorf\", \"distance_km\": 12.95, \"observed_at_utc\": \"2026-12-06T23:00:00Z\", \"age_hours\": 23.8}, {\"station_id\": \"00314\", \"station_name\": \"Kubschütz, Kr. Bautzen\", \"distance_km\": 16.65, \"observed_at_utc\": \"2026-12-06T23:00:00Z\", \"age_hours\": 23.8}, {\"station_id\": \"16010\", \"station_name\": \"Hochkirch-Pommritz\", \"distance_km\": 18.16, \"observed_at_utc\": \"2026-12-06T23:00:00Z\", \"age_hours\": 23.8}, {\"station_id\": \"02985\", \"station_name\": \"Lichtenhain-Mittelndorf\", \"distance_km\": 18.31, \"observed_at_utc\": \"2026-12-06T23:00:00Z\", \"age_hours\": 23.8}], \"last_error\": \"None\"}"
+        "provider": "DWD CDC",
+        "element": "rr",
+        "station_id": "06129",
+        "station_name": "Sohland/Spree",
+        "latitude": 51.0594,
+        "longitude": 14.4266,
+        "elevation_m": 291.0,
+        "distance_km": 4.89,
+        "source_url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/precipitation/recent/stundenwerte_RR_06129_akt.zip",
+        "age_hours": 11.9,
+        "nearest_listed_station": {
+          "station_id": "06129",
+          "station_name": "Sohland/Spree",
+          "distance_km": 4.89,
+          "observed_at_utc": "2026-12-07T23:00:00Z",
+          "age_hours": 11.9
+        },
+        "observed_at_utc": "2026-12-07T23:00:00Z",
+        "precipitation_1h_mm": 0.0
       }
     }
   },
   "radar": {
     "rainviewer_frames": 12,
-    "rainviewer_latest_unix": 1796682000,
-    "rainviewer_latest_local": "07.12.2026 23:20"
+    "rainviewer_latest_unix": 1796727000,
+    "rainviewer_latest_local": "08.12.2026 11:50"
   },
-  "errors": [
-    "dwd_observation_tu: {\"message\": \"No sufficiently fresh DWD station found\", \"max_age_hours\": 12, \"nearest_listed_station\": {\"station_id\": \"06129\", \"station_name\": \"Sohland/Spree\", \"distance_km\": 4.89, \"observed_at_utc\": \"2026-12-06T23:00:00Z\", \"age_hours\": 23.8}, \"stale_examples\": [{\"station_id\": \"06129\", \"station_name\": \"Sohland/Spree\", \"distance_km\": 4.89, \"observed_at_utc\": \"2026-12-06T23:00:00Z\", \"age_hours\": 23.8}, {\"station_id\": \"00314\", \"station_name\": \"Kubschütz, Kr. Bautzen\", \"distance_km\": 16.65, \"observed_at_utc\": \"2026-12-06T23:00:00Z\", \"age_hours\": 23.8}, {\"station_id\": \"02985\", \"station_name\": \"Lichtenhain-Mittelndorf\", \"distance_km\": 18.31, \"observed_at_utc\": \"2026-12-06T23:00:00Z\", \"age_hours\": 23.8}, {\"station_id\": \"02252\", \"station_name\": \"Bertsdorf-Hörnitz\", \"distance_km\": 25.06, \"observed_at_utc\": \"2026-12-06T23:00:00Z\", \"age_hours\": 23.8}, {\"station_id\": \"01684\", \"station_name\": \"Görlitz\", \"distance_km\": 39.19, \"observed_at_utc\": \"2026-12-06T23:00:00Z\", \"age_hours\": 23.8}], \"last_error\": \"None\"}",
-    "dwd_observation_rr: {\"message\": \"No sufficiently fresh DWD station found\", \"max_age_hours\": 12, \"nearest_listed_station\": {\"station_id\": \"06129\", \"station_name\": \"Sohland/Spree\", \"distance_km\": 4.89, \"observed_at_utc\": \"2026-12-06T23:00:00Z\", \"age_hours\": 23.8}, \"stale_examples\": [{\"station_id\": \"06129\", \"station_name\": \"Sohland/Spree\", \"distance_km\": 4.89, \"observed_at_utc\": \"2026-12-06T23:00:00Z\", \"age_hours\": 23.8}, {\"station_id\": \"07337\", \"station_name\": \"Dürrhennersdorf\", \"distance_km\": 12.95, \"observed_at_utc\": \"2026-12-06T23:00:00Z\", \"age_hours\": 23.8}, {\"station_id\": \"00314\", \"station_name\": \"Kubschütz, Kr. Bautzen\", \"distance_km\": 16.65, \"observed_at_utc\": \"2026-12-06T23:00:00Z\", \"age_hours\": 23.8}, {\"station_id\": \"16010\", \"station_name\": \"Hochkirch-Pommritz\", \"distance_km\": 18.16, \"observed_at_utc\": \"2026-12-06T23:00:00Z\", \"age_hours\": 23.8}, {\"station_id\": \"02985\", \"station_name\": \"Lichtenhain-Mittelndorf\", \"distance_km\": 18.31, \"observed_at_utc\": \"2026-12-06T23:00:00Z\", \"age_hours\": 23.8}], \"last_error\": \"None\"}"
-  ],
+  "errors": [],
   "note": "Forecast archive now preserves calibration-ready model variables. Official ČHMÚ and DWD 10-minute observations are collected by dedicated collectors and joined later by timestamp."
 }
