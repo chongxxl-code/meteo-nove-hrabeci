@@ -207,16 +207,22 @@ class EmosMobileApi:
         ).get("result") or []
 
     def devices(self, home_id):
-        return self.checked(
-            self.request(
-                "m.life.my.group.device.list",
-                "2.2",
-                {"gid": home_id},
-                sid=self.sid,
-                extra={"gid": home_id},
-            ),
-            "device list",
-        ).get("result") or []
+        for attempt in range(3):
+            try:
+                return self.checked(
+                    self.request(
+                        "m.life.my.group.device.list",
+                        "2.2",
+                        {"gid": home_id},
+                        sid=self.sid,
+                        extra={"gid": home_id},
+                    ),
+                    "device list",
+                ).get("result") or []
+            except RuntimeError as exc:
+                if "device list failed: SYSTEM_ERROR" not in str(exc) or attempt == 2:
+                    raise
+                time.sleep((5, 15)[attempt])
 
 
 def get_dp(dps, key):
@@ -974,7 +980,7 @@ if __name__ == "__main__":
         }, ensure_ascii=False))
         if "USER_SESSION_LIMIT" in message:
             raise SystemExit(75)
-        if "device detail failed: SYSTEM_ERROR" in message:
+        if any(f"{label} failed: SYSTEM_ERROR" in message for label in ("device list", "device detail")):
             # A temporary server failure: skip this poll, not the whole live session.
             raise SystemExit(76)
         raise SystemExit(1)

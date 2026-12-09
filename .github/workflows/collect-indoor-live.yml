@@ -116,8 +116,9 @@ jobs:
               python scripts/collect_indoor_emos.py
               rc=$?
               set -e
-              if [ "${rc}" -eq 75 ]; then
-                return 75
+              if [ "${rc}" -eq 75 ] || [ "${rc}" -eq 76 ]; then
+                cycle_rc="${rc}"
+                return 0
               fi
               if [ "${rc}" -ne 0 ]; then
                 return "${rc}"
@@ -186,21 +187,20 @@ jobs:
             return 1
           }
 
-          # 48 cycles keep one authenticated session alive for roughly 5.5 hours.
+          # 44 cycles leave processing headroom before the 355-minute limit.
           # A session-limit response stops this job immediately instead of hammering login.
-          for cycle in $(seq 1 48); do
-            echo "Indoor live cycle ${cycle}/48"
-            set +e
+          for cycle in $(seq 1 44); do
+            echo "Indoor live cycle ${cycle}/44"
+            cycle_rc=0
             collect_once "${cycle}"
-            rc=$?
-            set -e
+            rc="$cycle_rc"
             if [ "${rc}" -eq 75 ]; then
               echo "EMOS session limit reached; stop this session and wait for the next scheduled window."
               break
             fi
             if [ "${rc}" -eq 76 ]; then
-              echo "Transient EMOS/Tuya device-detail error; retain last good reading and retry on the next 7-minute cycle."
-              if [ "${cycle}" -lt 48 ]; then
+              echo "Transient EMOS/Tuya device-list/detail error; retain last good reading and retry on the next 7-minute cycle."
+              if [ "${cycle}" -lt 44 ]; then
                 sleep 420
               fi
               continue
@@ -208,7 +208,7 @@ jobs:
             if [ "${rc}" -ne 0 ]; then
               exit "${rc}"
             fi
-            if [ "${cycle}" -lt 48 ]; then
+            if [ "${cycle}" -lt 44 ]; then
               sleep 420
             fi
           done
