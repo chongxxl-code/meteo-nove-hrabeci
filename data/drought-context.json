@@ -5,33 +5,66 @@
     "lat": 51.0162,
     "lon": 14.4398
   },
-  "computed_at_utc": "2026-12-08T17:08:31.684463+00:00",
-  "quality_status": "degraded",
+  "computed_at_utc": "2026-12-09T19:24:06.568409+00:00",
+  "quality_status": "operational_local_drought_v1",
   "state": {
     "rank": 0,
     "level": "green",
-    "headline": "stav zatím nelze spolehlivě určit",
+    "headline": "bez potvrzeného výrazného vysychání",
     "score": 0,
     "reasons": [
-      "HTTP Error 429: Too Many Requests",
+      "vodní bilance, půdní vlhkost a Sentinel nyní nedávají výrazný společný signál",
       "Copernicus 1 km dává smíšený půdně-vlhkostní signál"
     ],
-    "confidence": "low"
+    "confidence": "medium"
   },
   "background": {
-    "ok": false
+    "provider": "Open-Meteo historical Best Match / ERA5-family background",
+    "spatial_note": "Background soil-moisture field is kilometre-scale to ~9 km, so Sentinel and terrain layers provide the local refinement.",
+    "period_start": "2025-12-03",
+    "period_end": "2026-12-07",
+    "data_age_days": 2,
+    "windows": {
+      "7": {
+        "days": 7,
+        "precip_mm": 0.3,
+        "et0_mm": 2.3,
+        "p_minus_et0_mm": -2.0,
+        "record_days": 7
+      },
+      "14": {
+        "days": 14,
+        "precip_mm": 2.8,
+        "et0_mm": 5.1,
+        "p_minus_et0_mm": -2.3,
+        "record_days": 14
+      },
+      "30": {
+        "days": 30,
+        "precip_mm": 40.1,
+        "et0_mm": 12.1,
+        "p_minus_et0_mm": 28.0,
+        "record_days": 30
+      }
+    },
+    "latest_soil": {
+      "surface_m3m3": 0.32,
+      "rootzone_0_100cm_m3m3": 0.2771,
+      "surface_percentile_1y": 52.7,
+      "rootzone_percentile_1y": 54.6
+    }
   },
   "chmi_local_rain": {
-    "latest_observation_utc": "2026-12-07T14:50:00+00:00",
+    "latest_observation_utc": "2026-12-09T10:50:00+00:00",
     "coverage_fraction": {
-      "7": 0.803,
-      "14": 0.872,
-      "30": 0.916
+      "7": 0.848,
+      "14": 0.897,
+      "30": 0.927
     },
     "rain_mm": {
-      "7": 0.3,
-      "14": 2.3,
-      "30": 41.5
+      "7": 6.5,
+      "14": 8.5,
+      "30": 47.7
     }
   },
   "sentinel_local_landscape": {
@@ -47,7 +80,6 @@
     "The first-year percentile is an operational baseline, not yet a long-term local climatology.",
     "Copernicus SSM/SWI has 1 km resolution; it strengthens independent validation but cannot by itself resolve field-scale differences inside Nové Hraběcí."
   ],
-  "error": "HTTP Error 429: Too Many Requests",
   "copernicus_1km": {
     "ok": true,
     "quality_status": "operational_copernicus_soil_1km",
