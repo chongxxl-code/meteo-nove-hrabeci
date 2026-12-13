@@ -8,6 +8,7 @@ permissions:
 
 jobs:
   test:
+    if: github.ref == 'refs/heads/main' && github.repository == 'chongxxl-code/meteo-nove-hrabeci'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:

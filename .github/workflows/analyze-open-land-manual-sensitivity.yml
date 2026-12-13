@@ -17,11 +17,12 @@ permissions:
   contents: write
 
 concurrency:
-  group: manual-disturbance-sensitivity
+  group: ${{ github.ref == 'refs/heads/main' && 'manual-disturbance-sensitivity' || format('manual-disturbance-sensitivity-{0}', github.ref) }}
   cancel-in-progress: false
 
 jobs:
   analyze:
+    if: github.ref == 'refs/heads/main' && github.repository == 'chongxxl-code/meteo-nove-hrabeci'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

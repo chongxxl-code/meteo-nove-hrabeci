@@ -14,11 +14,12 @@ permissions:
   actions: read
 
 concurrency:
-  group: pages
+  group: ${{ github.ref == 'refs/heads/main' && 'pages' || format('pages-{0}', github.ref) }}
   cancel-in-progress: true
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main' && github.repository == 'chongxxl-code/meteo-nove-hrabeci'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

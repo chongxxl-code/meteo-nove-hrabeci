@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 from pathlib import Path
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / 'index.html'
 
-HEALTH_TAG = '<script src="./health-ui.js?v=1" defer></script>'
+HEALTH_TAG = '<script src="./health-ui.js?v=21" defer></script>'
 HEALTH_ANCHOR = '<script src="./radar-nowcast-ui.js?v=2" defer></script>'
 
 CALIBRATION_TAG = '<a class="action secondary" href="./calibration-lab.html">↗ Kalibrační laboratoř</a>'
@@ -12,6 +13,13 @@ CALIBRATION_ANCHOR = '<a class="action secondary" href="./validation.html">↗ O
 
 text = INDEX.read_text(encoding='utf-8')
 changed = False
+
+# Older runs accumulated two script versions, doubling requests and clock timers.
+normalized = re.sub(r'<script\s+src="\./health-ui\.js(?:\?[^"]*)?"[^>]*></script>', '', text)
+if normalized != text:
+    normalized = normalized.replace(HEALTH_ANCHOR, HEALTH_ANCHOR + HEALTH_TAG, 1)
+    changed = normalized != text
+    text = normalized
 
 if HEALTH_TAG not in text:
     if HEALTH_ANCHOR not in text:

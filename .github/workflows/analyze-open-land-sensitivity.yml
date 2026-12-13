@@ -17,11 +17,12 @@ permissions:
   contents: write
 
 concurrency:
-  group: open-land-disturbance-sensitivity
+  group: ${{ github.ref == 'refs/heads/main' && 'open-land-disturbance-sensitivity' || format('open-land-disturbance-sensitivity-{0}', github.ref) }}
   cancel-in-progress: false
 
 jobs:
   analyze:
+    if: github.ref == 'refs/heads/main' && github.repository == 'chongxxl-code/meteo-nove-hrabeci'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

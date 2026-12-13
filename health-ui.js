@@ -9,24 +9,20 @@
   const colors = {ok:'var(--g)', delayed:'var(--w)', stale:'#ff9d55', error:'#ff6f66'};
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-  async function liveJson(path) {
-    const ts = Date.now();
-    try {
-      const r = await fetch(`${LIVE_BASE}${path}?ts=${ts}`, {cache:'no-store', mode:'cors'});
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      return await r.json();
-    } catch (e) {
-      const r = await fetch(`./${path}?ts=${ts}`, {cache:'no-store'});
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      return await r.json();
-    }
-  }
+  async function liveJson(path) { return MeteoIndoorUI.fetchJSON('./'+path+'?_='+Date.now()); }
 
   const pct = v => Number.isFinite(Number(v)) ? `${Math.round(Number(v) * 100)} %` : '—';
-  const sourceByName = (h, name) => (h?.sources || []).find(s => s.name === name) || null;
+  const sourceByName = (h, name) => {
+    const source=(h?.sources || []).find(s=>s.name===name);
+    if(!source)return null;
+    const age=MeteoIndoorState.age(source.observed_at_utc);
+    return {...source,observation_age_minutes:age,data_fresh:source.data_fresh===true&&age!==null&&age<=source.expected_max_gap_minutes};
+  };
   const qualityTone = state => state === 'good' ? 'var(--g)' : state === 'warn' ? 'var(--w)' : '#ff6f66';
 
-  async function loadHealth(){
+  let healthCache=null;
+  async function loadHealth(refresh=true){
+    if(!refresh&&!healthCache)return;
     const central = document.querySelector('.central');
     if (!central) return;
     let host = document.getElementById('healthgrid');
@@ -40,11 +36,12 @@
     }
 
     try {
-      const [h, status, thermal] = await Promise.all([
+      const [h, status, thermal] = refresh ? await Promise.all([
         liveJson('data/health-status.json'),
         liveJson('data/status.json').catch(() => null),
         liveJson('data/indoor-thermal-model.json').catch(() => null),
-      ]);
+      ]) : healthCache;
+      healthCache=[h,status,thermal];
 
       const indoor = sourceByName(h, 'indoor');
       const sohland = sourceByName(h, 'sohland');
@@ -53,10 +50,10 @@
       const thermalHealth = sourceByName(h, 'thermal_model');
 
       const indoorCoverage = indoor?.quality?.coverage;
-      const indoorFresh = indoor?.observation_age_minutes;
-      const indoorState = indoor?.data_fresh && indoor?.coverage_sufficient ? 'good'
-        : indoor?.data_fresh ? 'warn' : 'bad';
-      const indoorText = `${pct(indoorCoverage)} / fresh ${fmtAge(indoorFresh)}`;
+      const truth=MeteoIndoorUI.current();
+      const indoorFresh = truth.measurement_age_minutes;
+      const indoorState = truth.can_assess ? 'good' : 'bad';
+      const indoorText = truth.label+' · měření '+MeteoIndoorState.formatAge(truth.measured_at);
 
       const weatherCandidates = [sohland, chmi]
         .filter(Boolean)
@@ -94,7 +91,7 @@
       const modelReady = thermal?.prediction_ready === true;
       const inputRecentOk = thermalHealth?.data_fresh === true && thermalHealth?.coverage_sufficient !== false;
       const forecastCoverageOk = fc.coverage_sufficient !== false;
-      const thermalOk = modelReady && inputRecentOk && forecastCoverageOk;
+      const thermalOk = modelReady && inputRecentOk && forecastCoverageOk && truth.can_assess;
       const thermalState = thermalOk ? 'good' : (modelReady || inputRecentOk ? 'warn' : 'bad');
       const thermalText = thermalOk ? 'sufficient coverage' : modelReady ? 'partial coverage' : 'insufficient coverage';
 
@@ -107,47 +104,32 @@
       ];
 
       host.innerHTML = rows.map(([label, value, state]) =>
-        `<div class="stat"><span>${esc(label)}</span><b style="color:${qualityTone(state)}">${esc(value)}</b></div>`
+        `<div class="stat"><span>${esc(label)}</span><b ${label==='Indoor'?'id="health-indoor"':''} style="color:${qualityTone(state)}">${esc(value)}</b></div>`
       ).join('');
 
       const note = document.getElementById('centralnote');
       if (note) {
-        note.textContent = 'DATA QUALITY · collector running, freshness a coverage jsou vyhodnocovány odděleně.';
+        note.textContent = 'Zařízení, sběr, stáří měření a publikace se vyhodnocují odděleně; pokrytí historie není dostupnost živých dat.';
       }
     } catch (e) {
       host.innerHTML = '<div class="stat"><span>DATA QUALITY</span><b style="color:#ff6f66">unavailable</b></div>';
     }
   }
 
-  async function loadLiveAlerts() {
-    const root = document.getElementById('riskgrid');
-    const note = document.getElementById('risknote');
-    if (!root) return;
-    try {
-      const d = await liveJson('data/alerts.json');
-      root.innerHTML = (d.alerts || []).map(a =>
-        `<div class="riskitem ${esc(a.level)}"><div class="riskname">${esc(a.icon)} ${esc(a.name)}</div><div class="riskheadline">${esc(a.headline)}</div><div class="riskmeta">${esc((a.reasons || [])[0] || '')}</div></div>`
-      ).join('');
-      const active = (d.alerts || []).filter(a => Number(a.rank) > 0);
-      const stamp = d.computed_at_local
-        ? new Intl.DateTimeFormat('cs-CZ',{hour:'2-digit',minute:'2-digit'}).format(new Date(d.computed_at_local))
-        : '—';
-      if (note) note.textContent = active.length
-        ? `Aktivní lokální signály: ${active.map(a => a.name).join(', ')}. Aktualizace ${stamp} · živá data z main.`
-        : `Bez zvýšeného lokálního rizika · aktualizace ${stamp} · živá data z main.`;
-    } catch (e) {
-      // Keep the page-rendered value as a fallback; do not replace it with an error if Pages data exists.
-    }
-  }
+  window.addEventListener('indoor-state',e=>{
+    const node=document.getElementById('health-indoor');
+    if(node){node.textContent=e.detail.state.label+' · měření '+MeteoIndoorState.formatAge(e.detail.state.measured_at);node.style.color=qualityTone(e.detail.state.can_assess?'good':'bad')}
+    loadHealth(false);
+  });
 
   function refreshAll() {
     loadHealth();
-    loadLiveAlerts();
+
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', refreshAll);
   else refreshAll();
-  setTimeout(loadLiveAlerts, 1500);
+
   setInterval(refreshAll, 60000);
   window.addEventListener('focus', refreshAll);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshAll(); });

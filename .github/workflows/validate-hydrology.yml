@@ -14,11 +14,12 @@ permissions:
   contents: write
 
 concurrency:
-  group: validate-hydrology
+  group: ${{ github.ref == 'refs/heads/main' && 'validate-hydrology' || format('validate-hydrology-{0}', github.ref) }}
   cancel-in-progress: false
 
 jobs:
   validate:
+    if: github.ref == 'refs/heads/main' && github.repository == 'chongxxl-code/meteo-nove-hrabeci'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

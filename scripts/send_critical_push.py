@@ -7,6 +7,7 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+from indoor_state import alerts_fresh
 
 ROOT = Path(__file__).resolve().parents[1]
 ALERTS = ROOT / 'data' / 'alerts.json'
@@ -68,6 +69,10 @@ def send(app_id: str, api_key: str, alert: dict):
 
 def main():
     alerts = load(ALERTS, {})
+    if not alerts_fresh(alerts):
+        # Stale/unknown data neither sends an old warning nor rearms an all-clear.
+        print(json.dumps({'ok': False, 'sent': False, 'reason': 'alerts_unverified'}))
+        return
     critical = [a for a in alerts.get('alerts', []) if int(a.get('rank') or 0) >= 3]
     state = load(STATE, {'schema': 1, 'active_critical_ids': [], 'last_sent': None})
     previous = set(state.get('active_critical_ids') or [])

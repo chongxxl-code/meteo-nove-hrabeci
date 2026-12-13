@@ -14,11 +14,12 @@ permissions:
   contents: write
 
 concurrency:
-  group: meteo-live-observations-bootstrap
+  group: ${{ github.ref == 'refs/heads/main' && 'meteo-live-observations-bootstrap' || format('meteo-live-observations-bootstrap-{0}', github.ref) }}
   cancel-in-progress: true
 
 jobs:
   refresh:
+    if: github.ref == 'refs/heads/main' && github.repository == 'chongxxl-code/meteo-nove-hrabeci'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

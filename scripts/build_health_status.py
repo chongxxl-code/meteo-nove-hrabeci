@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
+from indoor_state import evaluate as evaluate_indoor
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -392,6 +393,17 @@ def main():
         ),
     ]
 
+    indoor_truth = evaluate_indoor(indoor, indoor_collector, read_json('indoor-publication-status.json'), now=now)
+    indoor_entry = next(item for item in sources if item['name'] == 'indoor')
+    indoor_entry.update(status='ok' if indoor_truth['can_assess'] else 'stale',
+                        data_fresh=indoor_truth['can_assess'],
+                        collector_running=indoor_truth['collection_state'] == 'ok',
+                        observed_at_utc=indoor_truth['measured_at'],
+                        observation_age_minutes=indoor_truth['measurement_age_minutes'],
+                        indoor_state=indoor_truth)
+    indoor_entry['quality'].update(last_sample_at_utc=indoor_truth['measured_at'],
+                                  current_gap_minutes=indoor_truth['measurement_age_minutes'],
+                                  stale=not indoor_truth['can_assess'])
     rank = {'ok':0, 'delayed':1, 'stale':2, 'error':3}
     worst = max((s['status'] for s in sources), key=lambda x: rank[x])
     overall = 'ok' if worst == 'ok' else ('degraded' if worst in ('delayed','stale') else 'error')

@@ -30,11 +30,12 @@ permissions:
   contents: write
 
 concurrency:
-  group: meteo-local-alerts-writer
+  group: ${{ github.ref == 'refs/heads/main' && 'meteo-local-alerts-writer' || format('meteo-local-alerts-writer-{0}', github.ref) }}
   cancel-in-progress: false
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main' && github.repository == 'chongxxl-code/meteo-nove-hrabeci'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:

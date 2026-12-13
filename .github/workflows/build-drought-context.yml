@@ -18,11 +18,12 @@ permissions:
   contents: write
 
 concurrency:
-  group: local-drought-context
+  group: ${{ github.ref == 'refs/heads/main' && 'local-drought-context' || format('local-drought-context-{0}', github.ref) }}
   cancel-in-progress: true
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main' && github.repository == 'chongxxl-code/meteo-nove-hrabeci'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:

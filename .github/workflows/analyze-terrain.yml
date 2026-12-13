@@ -13,11 +13,12 @@ permissions:
   contents: write
 
 concurrency:
-  group: terrain-analysis
+  group: ${{ github.ref == 'refs/heads/main' && 'terrain-analysis' || format('terrain-analysis-{0}', github.ref) }}
   cancel-in-progress: false
 
 jobs:
   analyze:
+    if: github.ref == 'refs/heads/main' && github.repository == 'chongxxl-code/meteo-nove-hrabeci'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

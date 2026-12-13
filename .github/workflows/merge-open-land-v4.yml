@@ -14,11 +14,12 @@ permissions:
   contents: write
 
 concurrency:
-  group: merge-open-land-v4
+  group: ${{ github.ref == 'refs/heads/main' && 'merge-open-land-v4' || format('merge-open-land-v4-{0}', github.ref) }}
   cancel-in-progress: false
 
 jobs:
   merge:
+    if: github.ref == 'refs/heads/main' && github.repository == 'chongxxl-code/meteo-nove-hrabeci'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

@@ -34,11 +34,12 @@ permissions:
   contents: write
 
 concurrency:
-  group: meteo-weather-writer
+  group: ${{ github.ref == 'refs/heads/main' && 'meteo-weather-writer' || format('meteo-weather-writer-{0}', github.ref) }}
   cancel-in-progress: false
 
 jobs:
   collect:
+    if: github.ref == 'refs/heads/main' && github.repository == 'chongxxl-code/meteo-nove-hrabeci'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
