@@ -15,11 +15,12 @@ permissions:
   contents: write
 
 concurrency:
-  group: north-open-candidates-v4
+  group: ${{ github.ref == 'refs/heads/main' && 'north-open-candidates-v4' || format('north-open-candidates-v4-{0}', github.ref) }}
   cancel-in-progress: false
 
 jobs:
   generate:
+    if: github.ref == 'refs/heads/main' && github.repository == 'chongxxl-code/meteo-nove-hrabeci'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:

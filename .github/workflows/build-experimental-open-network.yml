@@ -14,11 +14,12 @@ permissions:
   contents: write
 
 concurrency:
-  group: experimental-open-land-network
+  group: ${{ github.ref == 'refs/heads/main' && 'experimental-open-land-network' || format('experimental-open-land-network-{0}', github.ref) }}
   cancel-in-progress: false
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main' && github.repository == 'chongxxl-code/meteo-nove-hrabeci'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

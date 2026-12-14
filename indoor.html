@@ -13,24 +13,24 @@ main{max-width:1160px;margin:auto;padding:20px}a{color:var(--a)}.top{display:fle
 .stat{background:var(--p2);border:1px solid var(--line);border-radius:12px;padding:11px}.stat b{display:block;font-size:19px}.stat span{font-size:11px;color:var(--mu)}.sect{display:flex;justify-content:space-between;gap:10px;align-items:center}.sect h2{font-size:18px;margin:0}
 svg{width:100%;height:330px;display:block}.note{font-size:12px;color:var(--mu);line-height:1.55;margin-top:10px}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.chip{border:1px solid var(--line);background:var(--p2);border-radius:999px;padding:7px 10px;color:var(--mu);font-size:12px}.serieslegend,.charttools{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.serieslegend{margin-top:12px}.charttools{margin-top:8px}.seriesbtn,.charttools button{border:1px solid var(--line);background:var(--p2);color:var(--mu);border-radius:10px;padding:7px 10px;cursor:pointer;font:inherit;font-size:12px}.seriesbtn{display:inline-flex;align-items:center;gap:7px;transition:.15s}.seriesbtn .dot{width:9px;height:9px;border-radius:50%;display:inline-block}.seriesbtn b{font-weight:700;color:var(--tx)}.seriesbtn.off{opacity:.42}.seriesbtn:hover,.charttools button:hover,.charttools button.active{color:var(--tx);border-color:var(--a);background:#10313a}.chartset{margin-left:auto;color:var(--mu);font-size:12px}.chartwrap{position:relative;margin-top:10px}.charttip{position:absolute;display:none;pointer-events:none;z-index:3;min-width:168px;padding:9px 10px;border:1px solid #294650;border-radius:10px;background:rgba(5,17,23,.96);box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:12px;line-height:1.5}.charttip .t{color:var(--mu);margin-bottom:4px}.charttip .v{display:flex;justify-content:space-between;gap:14px}.charttip .v b{font-weight:750}.charttip .in{color:#70e2a1}.charttip .out{color:#ff6b6b}.charttip .set{color:#76b7ff}
 @media(max-width:800px){.hero,.summary{grid-column:span 12}.kpi{grid-template-columns:1fr 1fr}.top{flex-direction:column}.temp{font-size:60px}}@media(max-width:520px){main{padding:12px}.card{padding:14px}.kpi{grid-template-columns:1fr}}
-</style></head><body><main><header class="top"><div><div class="eye">Meteo Nové Hraběcí · dům</div><h1>TEPLOTA UVNITŘ</h1><div class="sub">EMOS GoSmart P56S11 · dlouhodobý tepelný profil chalupy</div></div><a class="back" href="./index.html">← zpět na Meteo</a></header><div class="grid"><section class="card hero"><div class="label">Poslední uložená hodnota</div><div class="temp"><span id="latest">--</span><small> °C</small></div><div class="facts"><span>nastaveno <b id="setpoint">--</b></span><span>termostat <b id="dp2raw">--</b></span><span>právě topí <b id="heatcall">--</b></span><span>čas <b id="lasttime">--</b></span></div><div class="chips"><span class="chip" id="source">EMOS · načítám</span><span class="chip" id="deviceState">zařízení · načítám stav</span><span class="chip">živý sběr ~7 min · historie ~5 min</span><span class="chip">3h backfill zůstává jako pojistka</span><span class="chip">DP32 = požadavek topení · ne změřený odběr kotle</span></div></section>
-<section class="card summary"><div class="sect"><h2>Souhrn uložené historie</h2><span class="muted" id="range">—</span></div><div class="kpi"><div class="stat"><b id="min">—</b><span>minimum</span></div><div class="stat"><b id="max">—</b><span>maximum</span></div><div class="stat"><b id="delta">—</b><span>změna za poslední celý den</span></div><div class="stat"><b id="points">—</b><span>uložených bodů</span></div></div><p class="note">Lehký EMOS collector se spouští přibližně každých 7 minut. Pokud se nic nezmění, ukládá jen 30min heartbeat, aby Git nebyl zahlcený zbytečnými commity. Každé 3 hodiny zůstává plný backfill, který z cloudu doplní jemnou historii zařízení přibližně po 5 minutách a opraví případné výpadky živého sběru.</p></section>
+</style><link rel="stylesheet" href="./indoor-status.css?v=21"><script src="./indoor-state.js?v=21"></script><script src="./indoor-status-ui.js?v=21"></script></head><body><main><header class="top"><div><div class="eye">Meteo Nové Hraběcí · dům</div><h1>TEPLOTA UVNITŘ</h1><div class="sub">EMOS GoSmart P56S11 · dlouhodobý tepelný profil chalupy</div></div><a class="back" href="./index.html">← zpět na Meteo</a></header><div class="grid"><section class="card hero"><div class="label">Poslední uložená hodnota</div><div class="temp"><span id="latest">--</span><small> °C</small></div><div class="facts"><span>nastaveno <b id="setpoint">--</b></span><span>termostat <b id="dp2raw">--</b></span><span>právě topí <b id="heatcall">--</b></span><span>čas <b id="lasttime">--</b></span></div><div class="chips"><span class="chip" id="source">EMOS · načítám</span><span class="chip" id="deviceState">zařízení · načítám stav</span><span class="chip">živý sběr ~7 min · historie ~5 min</span><span class="chip">historie se doplňuje při sběru</span><span class="chip">DP32 = požadavek topení · ne změřený odběr kotle</span></div></section>
+<section class="card summary"><div class="sect"><h2>Souhrn uložené historie</h2><span class="muted" id="range">—</span></div><div class="kpi"><div class="stat"><b id="min">—</b><span>minimum</span></div><div class="stat"><b id="max">—</b><span>maximum</span></div><div class="stat"><b id="delta">—</b><span>změna za poslední celý den</span></div><div class="stat"><b id="points">—</b><span>uložených bodů</span></div></div><p class="note">Sběr v aktivní relaci kontroluje cloud přibližně každých 7 minut. Změny ukládá ihned; při stejné hodnotě archivuje snapshot po nejméně 30 minutách. Čas získání snapshotu není čas měření. Doložené události z cloudové historie doplňuje se stránkováním a překryvem; doplněná historie neprokazuje dostupnost živého dohledu.</p></section>
 <section class="card chart"><div class="sect"><h2>Průběh teplot</h2><span class="muted">porovnání domu a počasí</span></div><div class="serieslegend"><button class="seriesbtn" data-series="indoor"><span class="dot" style="background:#70e2a1"></span>Uvnitř <b id="legendIndoor">—</b></button><button class="seriesbtn" data-series="outside"><span class="dot" style="background:#ff6b6b"></span>DWD Sohland <b id="legendOutside">—</b></button><button class="seriesbtn" data-series="setpoint"><span class="dot" style="background:#76b7ff"></span>Nastavená <b id="legendSetpoint">—</b></button></div><div class="charttools"><button data-hours="6">6 h</button><button data-hours="12">12 h</button><button data-hours="24" class="active">24 h</button><button data-hours="48">48 h</button><button data-hours="168">7 dní</button><button data-hours="720">30 dní</button><button id="zoomIn" title="Přiblížit">＋</button><button id="zoomOut" title="Oddálit">−</button><span class="chartset" id="chartsetnote"></span></div><div class="chartwrap" id="chartwrap"><svg id="chart" viewBox="0 0 1000 330" preserveAspectRatio="none"></svg><div class="charttip" id="charttip"></div></div><div class="note" id="chartnote">Načítám historii…</div></section>
-<section class="card model"><div class="sect"><h2>Tepelný model chalupy</h2><span class="muted" id="modelstatus">učí se z reality</span></div><div class="kpi"><div class="stat"><b id="modelpairs">—</b><span>30min úseků pro fit</span></div><div class="stat"><b id="coolrate">—</b><span>medián chladnutí</span></div><div class="stat"><b id="tau">—</b><span>pasivní časová konstanta τ</span></div><div class="stat"><b id="r2">—</b><span>MAE pasivního modelu</span></div></div><p class="note" id="modelnote">Model používá jen naměřenou vnitřní teplotu a venkovní pozorování. DP2 je režim termostatu, nikoli důkaz skutečného sepnutí kotle nebo odběru. Dřevo, slunce, otevřená okna a další tepelné zisky se budou oddělovat až podle reálných dat.</p></section>
+<section class="card model"><div class="sect"><h2>Tepelný model chalupy</h2><span class="muted" id="modelstatus">učí se z reality</span></div><div class="kpi"><div class="stat"><b id="modelpairs">—</b><span>6h oken pro fit</span></div><div class="stat"><b id="coolrate">—</b><span>medián chladnutí</span></div><div class="stat"><b id="tau">—</b><span>pasivní časová konstanta τ</span></div><div class="stat"><b id="r2">—</b><span>MAE pasivního modelu</span></div></div><p class="note" id="modelnote">Model používá jen naměřenou vnitřní teplotu a venkovní pozorování. DP2 je režim termostatu, nikoli důkaz skutečného sepnutí kotle nebo odběru. Dřevo, slunce, otevřená okna a další tepelné zisky se budou oddělovat až podle reálných dat.</p></section>
 <section class="card model"><details><summary>Temperování / energie · princip a ekonomika</summary><div class="kpi"><div class="stat"><b id="tempTarget">7 °C</b><span>nastavený cíl</span></div><div class="stat"><b id="tempBand">6–8 °C</b><span>hystereze EMOS</span></div><div class="stat"><b id="tempScope">celý dům</b><span>jedna topná zóna</span></div><div class="stat"><b id="tempDegreeCost">—</b><span>orientačně +1 °C / den</span></div></div><div class="tariffbar"><span class="nt"></span><span class="vt"></span></div><div class="tarifflegend"><span>NT min. 20 h / den</span><span>VT max. 4 h / den</span></div><p class="note">Pruh zde ukazuje jen poměr NT/VT. Přesný týdenní HDO rozvrh je na hlavním dashboardu v rozbaleném Temperování / energie.</p><p class="note" id="temperingNote">Načítám parametry topné soustavy a ekonomiku temperování…</p></details></section>
 <section class="card model"><div class="sect"><h2>Bez topení · výhled uvnitř</h2><span class="muted" id="forecaststatus">předběžný pasivní scénář</span></div><div class="kpi"><div class="stat"><b id="f12">—</b><span>za 12 hodin</span></div><div class="stat"><b id="f24">—</b><span>za 24 hodin</span></div><div class="stat"><b id="f36">—</b><span>za 36 hodin</span></div><div class="stat"><b id="f48">—</b><span>za 48 hodin</span></div></div><p class="note" id="forecastnote">Počítá se z aktuální vnitřní teploty, pasivní odezvy chalupy a ensemble DWD + ČHMÚ + ECMWF. Nezahrnuje přitápění dřevem ani jiné mimořádné tepelné zisky.</p></section>
 </div></main><script>
 const el=id=>document.getElementById(id),TZ='Europe/Prague';
 const LIVE_DATA_ROOT='https://raw.githubusercontent.com/chongxxl-code/meteo-nove-hrabeci/main/';
-function liveSources(u){const s=String(u);return s.startsWith('./data/')?[LIVE_DATA_ROOT+s.slice(2),s]:[s]}
-async function getJson(u){let last;for(const src of liveSources(u)){try{const r=await fetch(src,{cache:'no-store'});if(!r.ok)throw Error(r.status);return await r.json()}catch(e){last=e}}throw last}
+function liveSources(u){const s=String(u);return s.startsWith('./data/')&&location.hostname==='chongxxl-code.github.io'?[LIVE_DATA_ROOT+s.slice(2),s]:[s]}
+async function getJson(u){return MeteoIndoorUI.fetchJSON(u)}
 async function getJsonOptional(u){try{return await getJson(u)}catch(e){return null}}
 function num(v,d=1){return Number.isFinite(Number(v))?Number(v).toFixed(d):'—'}
 function fmt(ts){if(!ts)return'—';return new Intl.DateTimeFormat('cs-CZ',{timeZone:TZ,dateStyle:'short',timeStyle:'short'}).format(new Date(ts))}
 function ageShort(ts){if(!ts)return'—';const m=Math.max(0,Math.round((Date.now()-new Date(ts).getTime())/60000));if(m<60)return`${m} min`;const h=Math.floor(m/60),r=m%60;return r?`${h} h ${r} min`:`${h} h`}
-function dayKey(ts){return String(ts||'').slice(0,10)}
-async function getTextOptional(u){const s=String(u),sources=s.startsWith('./data/observations/')?[LIVE_DATA_ROOT+s.slice(2),s]:liveSources(s);for(const src of sources){try{const r=await fetch(src,{cache:'no-store'});if(r.ok)return await r.text()}catch(e){}}return null}
-let allIndoorPoints=[],allOutdoorPoints=[],chartWindowHours=24;
+function dayKey(ts){const t=MeteoIndoorState.instant(ts);return t===null?'neznámý':new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Prague',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(t))}
+async function getTextOptional(u){const s=String(u),sources=liveSources(s);for(const src of sources){try{const r=await fetch(src,{cache:'no-store'});if(r.ok)return await r.text()}catch(e){}}return null}
+let allIndoorPoints=[],allOutdoorPoints=[],chartWindowHours=24,detailModel=null;
 const seriesVisible={indoor:true,outside:true,setpoint:true};
 let chartState=null;
 function chartWindowLabel(h){if(h<24)return Math.round(h)+' h';if(h===24)return'24 h';if(h===48)return'48 h';if(h===168)return'7 dní';if(h===720)return'30 dní';return h<168?num(h/24,1)+' dne':num(h/24,0)+' dní'}
@@ -90,7 +90,7 @@ function renderSelectedChart(){
  const inside=selectedIndoor(),outside=selectedOutdoor();renderChart(inside,outside);
  const sampled=inside.length>220||outside.length>220?' · křivka je pro čitelnost pixelově zjemněná':'';
  const gaps=splitByGap(inside).length>1?' · mezery v měření se nespojují':'';
- el('chartnote').textContent='Zobrazeno '+chartWindowLabel(chartWindowHours)+' · uvnitř '+inside.length.toLocaleString('cs-CZ')+' bodů · venku '+outside.length.toLocaleString('cs-CZ')+' bodů (DWD Sohland/Spree)'+sampled+gaps+'. Přesné hodnoty ukáže kurzor.';
+ el('chartnote').textContent='Zobrazeno '+chartWindowLabel(chartWindowHours)+' · uvnitř '+inside.length.toLocaleString('cs-CZ')+' bodů · venku '+outside.length.toLocaleString('cs-CZ')+' bodů (DWD Sohland/Spree)'+sampled+gaps+'. Kurzor rozlišuje doložené měření a čas získání snapshotu. U starších snapshotů není čas měření doložen.';
 }
 function renderChart(indoorRaw,outdoorRaw){
  const svg=el('chart'),W=1000,H=330,pL=54,pR=20,pT=18,pB=36,b=windowBounds(),plotW=W-pL-pR,plotH=H-pT-pB;
@@ -123,7 +123,8 @@ function updateTooltip(ev){
  if(seriesVisible.indoor&&i)rows.push('<div class="v in"><span>Uvnitř</span><b>'+num(i.indoor_c)+' °C</b></div>');
  if(seriesVisible.outside&&o)rows.push('<div class="v out"><span>DWD Sohland</span><b>'+num(o.outside_c)+' °C</b></div>');
  if(seriesVisible.setpoint&&i&&i.setpoint_c!=null)rows.push('<div class="v set"><span>Nastavená</span><b>'+num(i.setpoint_c)+' °C</b></div>');
- tip.innerHTML='<div class="t">'+fmt(stamp)+'</div>'+rows.join('');tip.style.display='block';const tw=tip.offsetWidth,th=tip.offsetHeight;tip.style.left=Math.max(6,Math.min(rect.width-tw-6,px+14))+'px';tip.style.top=Math.max(6,Math.min(rect.height-th-6,ev.clientY-rect.top-th/2))+'px';
+ const timeLabel=i?.timestamp_kind==='cloud_retrieval'?'Získáno '+fmt(stamp)+'<br>Měření '+MeteoIndoorState.formatTime(i.measured_at):i?.timestamp_kind==='source_measurement'?'Měření '+fmt(stamp):'Historický záznam '+fmt(stamp);
+ tip.innerHTML='<div class="t">'+timeLabel+'</div>'+rows.join('');tip.style.display='block';const tw=tip.offsetWidth,th=tip.offsetHeight;tip.style.left=Math.max(6,Math.min(rect.width-tw-6,px+14))+'px';tip.style.top=Math.max(6,Math.min(rect.height-th-6,ev.clientY-rect.top-th/2))+'px';
 }
 document.querySelectorAll('[data-hours]').forEach(b=>b.addEventListener('click',()=>setChartWindow(Number(b.dataset.hours))));
 document.querySelectorAll('[data-series]').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.series;seriesVisible[key]=!seriesVisible[key];b.classList.toggle('off',!seriesVisible[key]);renderSelectedChart()}));
@@ -131,16 +132,16 @@ el('zoomIn').addEventListener('click',()=>setChartWindow(chartWindowHours/2));el
 el('chartwrap').addEventListener('pointermove',updateTooltip);el('chartwrap').addEventListener('pointerleave',()=>el('charttip').style.display='none');
 async function load(){
  try{
-  const data=await Promise.all([getJson('./data/indoor-history.json?_='+Date.now()),getJson('./data/indoor-latest.json?_='+Date.now()),getJsonOptional('./data/indoor-thermal-model.json?_='+Date.now()),getJsonOptional('./data/house-profile.json?_='+Date.now()),getJsonOptional('./data/indoor-collector-status.json?_='+Date.now())]);
+  const data=await Promise.all([getJson('./data/indoor-history.json?_='+Date.now()),MeteoIndoorUI.refresh().then(d=>d.latest),getJsonOptional('./data/indoor-thermal-model.json?_='+Date.now()),getJsonOptional('./data/house-profile.json?_='+Date.now()),MeteoIndoorUI.refresh().then(d=>d.collector)]);
   const hist=data[0],latest=data[1],model=data[2],house=data[3],collector=data[4],pts=Array.isArray(hist.points)?hist.points:[];
   allIndoorPoints=pts.slice().sort((a,b)=>new Date(a.timestamp_local)-new Date(b.timestamp_local));
   const lastHist=allIndoorPoints.at(-1),latestMs=new Date(latest.last_timestamp||0).getTime(),histMs=new Date(lastHist?.timestamp_local||0).getTime();
-  const shown=lastHist&&Number.isFinite(histMs)&&(!Number.isFinite(latestMs)||histMs>latestMs)?{...latest,last_timestamp:lastHist.timestamp_local,latest_indoor_c:lastHist.indoor_c,latest_setpoint_c:lastHist.setpoint_c,dp2_raw:lastHist.dp2_raw,dp1_raw:typeof lastHist.dp1_raw==='boolean'?lastHist.dp1_raw:null,thermostat_state:lastHist.thermostat_state||'unknown',dp32_raw:lastHist.dp32_raw??null,heat_call_state:lastHist.heat_call_state||'unknown'}:latest;
+  const shown=latest;
   allOutdoorPoints=await loadOutdoorHistory(shown.last_timestamp||Date.now());
   const latestOutdoor=allOutdoorPoints.length?allOutdoorPoints[allOutdoorPoints.length-1]:null;
-  const deviceOffline=collector?.stage==='device_offline'||collector?.device_online===false;
+  const truth=MeteoIndoorUI.current(),deviceOffline=truth.device_state==='offline';
   const freshTs=Date.parse(shown.last_timestamp||'');
-  const currentReading=Number.isFinite(freshTs)&&Date.now()-freshTs>=-300000&&Date.now()-freshTs<30*60000&&!deviceOffline;
+  const currentReading=truth.can_assess;
   const modeText=String(shown.dp2_raw??'').toLowerCase();
   const off=currentReading&&modeText==='off';
   const on=currentReading&&['manual','auto','temporary','boost'].includes(modeText);
@@ -150,8 +151,8 @@ async function load(){
   el('heatcall').textContent=heating?'ANO':idle?'NE':'NEOVĚŘENO';
   el('latest').textContent=num(shown.latest_indoor_c);
   el('setpoint').textContent=off?'VYPNUTO':on&&shown.latest_setpoint_c!=null?num(shown.latest_setpoint_c)+' °C':'—';
-  el('lasttime').textContent=fmt(shown.last_timestamp);
-  el('deviceState').textContent=deviceOffline?`zařízení OFFLINE · poslední data ${ageShort(shown.last_timestamp)}`:'zařízení · online / stav nepotvrzen jako offline';
+  el('lasttime').textContent=MeteoIndoorState.formatTime(truth.measured_at)+' · '+MeteoIndoorState.formatAge(truth.measured_at);
+  el('deviceState').textContent=truth.label;
   el('legendIndoor').textContent=shown.latest_indoor_c!=null?num(shown.latest_indoor_c)+' °C':'—';
   el('legendSetpoint').textContent=off?'VYPNUTO':on&&shown.latest_setpoint_c!=null?num(shown.latest_setpoint_c)+' °C':'—';
   el('legendOutside').textContent=latestOutdoor?num(latestOutdoor.outside_c)+' °C · '+ageShort(latestOutdoor.timestamp_local)+' staré':'—';
@@ -163,6 +164,7 @@ async function load(){
    el('delta').textContent=Number.isFinite(d)?(d>0?'+':'')+num(d)+' °C':'—';el('range').textContent=dayKey(pts[0].timestamp_local)+' → '+lastDay;
    renderSelectedChart();
   }
+  detailModel=model;
   if(model){
    el('modelpairs').textContent=Number(model.fit_samples||0).toLocaleString('cs-CZ');
    const emp=model.empirical||{},fit=model.fit||{};
@@ -171,7 +173,7 @@ async function load(){
    el('r2').textContent=fit.mae_c_per_h==null?'—':num(fit.mae_c_per_h,2)+' °C/h';
    el('modelstatus').textContent=model.status==='preliminary_learning'?'předběžný · stále se učí':model.status==='early_learning'?'raná fáze učení':'zatím málo dat';
    const cp=model.current_passive_estimate;
-   el('modelnote').textContent='DP2 sleduje režim termostatu a není použit jako důkaz skutečného topení. Model má '+num(model.coverage_days,1)+' dne dat; historická venkovní teplota preferuje DWD Sohland/Spree.'+(!deviceOffline&&cp&&cp.passive_fit_rate_c_per_h!=null?' Při aktuálním rozdílu uvnitř/venku dává pasivní odhad '+num(cp.passive_fit_rate_c_per_h,2)+' °C/h; nejde o povel k topení.':deviceOffline?' EMOS je právě offline, takže poslední uloženou hodnotu nepovažujeme za živé měření.':'')+' Dřevo, otevřená okna a další tepelné zisky zatím nejsou samostatně měřené.';
+   el('modelnote').textContent='DP2 sleduje režim termostatu a není použit jako důkaz skutečného topení. Model má '+num(model.coverage_days,1)+' dne dat; historická venkovní teplota preferuje DWD Sohland/Spree.'+(currentReading&&cp&&cp.passive_fit_rate_c_per_h!=null?' Při aktuálním rozdílu uvnitř/venku dává pasivní odhad '+num(cp.passive_fit_rate_c_per_h,2)+' °C/h; nejde o povel k topení.':deviceOffline?' EMOS je právě offline, takže poslední uloženou hodnotu nepovažujeme za živé měření.':'')+' Dřevo, otevřená okna a další tepelné zisky zatím nejsou samostatně měřené.';
    const em=model.heating_energy_model||{},band=Array.isArray(em.expected_thermostat_band_c)?em.expected_thermostat_band_c:[6,8],target=Number(em.tempering_setpoint_c),price=Number(em.price_czk_per_kwh),h=Number(em?.heat_loss_prior?.w_per_k?.central),eff=Number(em.boiler_efficiency_fraction)||1;
    el('tempTarget').textContent=Number.isFinite(target)?num(target,0)+' °C':'7 °C';
    el('tempBand').textContent=Number.isFinite(Number(band[0]))&&Number.isFinite(Number(band[1]))?num(band[0],0)+'–'+num(band[1],0)+' °C':'6–8 °C';
@@ -182,7 +184,7 @@ async function load(){
    const thermo=house?.heating_system?.thermostat_context||{},opt=house?.heating_energy_model?.optimization_policy||{},tariff=opt.tariff_control||{},eco=opt.ecological_control||{};
    el('temperingNote').textContent='Ekonomický a ekologický princip: držet nejnižší nastavenou bezpečnou teplotu a využít celou hysterezi, ne honit přesně 7,0 °C. Při cíli 7 °C pracujeme s pásmem přibližně 6–8 °C; akumulace prodlužuje dobu bez odběru. Elektrokotel při sepnutí ohřívá společný vodní okruh všech místností, takže model nepočítá s vypínáním jednotlivých pokojů.'+(Number.isFinite(degreeCost)?' V ustáleném předběžném modelu znamená každý další 1 °C uvnitř při chladném počasí asi +'+Math.round(degreeCost)+' Kč/den; nejde ještě o měřenou tepelnou ztrátu.':'')+' D45d není levná noc: používáme konkrétní HDO rozvrh z aktuálního exportu ČEZ a veřejné změny kontrolujeme 1× denně. Přesný zákaznický export se kvůli CAPTCHA sám nestahuje. Před HDO blokem se nemá předtápět automaticky, ale jen pokud to vyžaduje tepelný model. Ekologická priorita je nyní minimum kWh; zelenější hodiny se nebudou odhadovat bez dat. Teplota dole z EMOSu je jediná řídicí i modelová reference.';
    const pf=model.passive_forecast;
-   if(pf&&Array.isArray(pf.horizons)){
+   if(currentReading&&pf&&Array.isArray(pf.horizons)){
     const byH={};pf.horizons.forEach(x=>byH[x.hours]=x);
     [12,24,36,48].forEach(h=>{const x=byH[h],node=el('f'+h);if(x&&node)node.textContent=num(x.inside_median_c,1)+' °C'});
     const h48=byH[48],models=(pf.weather_models||[]).map(x=>String(x).toUpperCase()).join(' + ');
@@ -190,7 +192,26 @@ async function load(){
     el('forecastnote').textContent=(h48?'48h scénář: '+num(h48.inside_q25_c,1)+' až '+num(h48.inside_q75_c,1)+' °C (střed '+num(h48.inside_median_c,1)+' °C). ':'')+'Rozpětí zachycuje jen rozdíly modelů počasí a naučené pasivní odezvy; není to plný interval nejistoty. Předpoklad: bez kotle, kamen a výrazného větrání.';
    }
   }
+  renderDetailState({state:MeteoIndoorUI.current(),latest:MeteoIndoorUI.data.latest});
  }catch(e){el('chartnote').textContent='Vnitřní data se zatím nepodařilo načíst.'}
 }
+function renderDetailState({state,latest}){
+ const known=state.can_assess,mode=String(latest.dp2_raw??'').toLowerCase(),on=known&&['manual','auto','temporary','boost'].includes(mode),off=known&&mode==='off';
+ el('deviceState').textContent=state.label;
+ el('lasttime').textContent=MeteoIndoorState.formatTime(state.measured_at)+' · '+MeteoIndoorState.formatAge(state.measured_at);
+ if(typeof latest.latest_indoor_c==='number')el('latest').textContent=num(latest.latest_indoor_c);
+ el('heatcall').textContent=known&&latest.dp32_raw==='off'?'NE':on&&latest.dp32_raw==='heat'?'ANO':'NEOVĚŘENO';
+ el('dp2raw').textContent=off?'VYPNUTO':on?mode.toUpperCase():'NEOVĚŘENO';
+ ['setpoint','legendSetpoint'].forEach(id=>el(id).textContent=off?'VYPNUTO':on&&latest.latest_setpoint_c!=null?num(latest.latest_setpoint_c)+' °C':'—');
+ const modelAge=MeteoIndoorState.age(detailModel?.generated_at),forecast=detailModel?.passive_forecast;
+ const usable=known&&modelAge!==null&&modelAge<=90&&Array.isArray(forecast?.horizons);
+ [12,24,36,48].forEach(h=>{const x=usable?forecast.horizons.find(x=>Number(x.hours)===h):null;el('f'+h).textContent=x?num(x.inside_median_c,1)+' °C':'—'});
+ if(!usable){el('forecaststatus').textContent=known?'Výhled není aktuálně doložen':state.label;el('forecastnote').textContent=known?'Čekám na aktuální podklady modelu.':state.message;}
+ else {el('forecaststatus').textContent='bez aktivního topení · předběžný scénář';el('forecastnote').textContent='Podmíněný pasivní scénář bez kotle, kamen a výrazného větrání; rozpětí není plným intervalem nejistoty.';}
+ if(!known)el('modelnote').textContent='Historická kalibrace zůstává k dispozici. '+state.message;
+ else if(el('modelnote').textContent.includes('Aktuální stav objektu nelze vyhodnotit.'))el('modelnote').textContent='Historická kalibrace zůstává k dispozici. Aktuální měření je uvedeno výše; pasivní scénář vyžaduje čerstvé podklady modelu.';
+}
+window.addEventListener('indoor-state',e=>renderDetailState(e.detail));
+
 load();setInterval(load,300000);
 </script></body></html>

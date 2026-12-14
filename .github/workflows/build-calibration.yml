@@ -22,11 +22,12 @@ permissions:
   contents: write
 
 concurrency:
-  group: meteo-data-writer
+  group: ${{ github.ref == 'refs/heads/main' && 'meteo-data-writer' || format('meteo-data-writer-{0}', github.ref) }}
   cancel-in-progress: false
 
 jobs:
   calibration:
+    if: github.ref == 'refs/heads/main' && github.repository == 'chongxxl-code/meteo-nove-hrabeci'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:

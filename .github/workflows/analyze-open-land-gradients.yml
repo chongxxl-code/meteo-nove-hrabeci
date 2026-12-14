@@ -18,11 +18,12 @@ permissions:
   contents: write
 
 concurrency:
-  group: open-land-terrain-gradients
+  group: ${{ github.ref == 'refs/heads/main' && 'open-land-terrain-gradients' || format('open-land-terrain-gradients-{0}', github.ref) }}
   cancel-in-progress: false
 
 jobs:
   analyze:
+    if: github.ref == 'refs/heads/main' && github.repository == 'chongxxl-code/meteo-nove-hrabeci'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

@@ -14,11 +14,12 @@ permissions:
   contents: write
 
 concurrency:
-  group: terrain-predispositions
+  group: ${{ github.ref == 'refs/heads/main' && 'terrain-predispositions' || format('terrain-predispositions-{0}', github.ref) }}
   cancel-in-progress: false
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main' && github.repository == 'chongxxl-code/meteo-nove-hrabeci'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

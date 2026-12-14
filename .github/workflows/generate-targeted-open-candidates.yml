@@ -13,11 +13,12 @@ permissions:
   contents: write
 
 concurrency:
-  group: targeted-open-candidates-v3
+  group: ${{ github.ref == 'refs/heads/main' && 'targeted-open-candidates-v3' || format('targeted-open-candidates-v3-{0}', github.ref) }}
   cancel-in-progress: false
 
 jobs:
   generate:
+    if: github.ref == 'refs/heads/main' && github.repository == 'chongxxl-code/meteo-nove-hrabeci'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:

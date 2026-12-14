@@ -15,11 +15,12 @@ permissions:
   contents: write
 
 concurrency:
-  group: meteo-hdo-writer
+  group: ${{ github.ref == 'refs/heads/main' && 'meteo-hdo-writer' || format('meteo-hdo-writer-{0}', github.ref) }}
   cancel-in-progress: false
 
 jobs:
   collect-hdo:
+    if: github.ref == 'refs/heads/main' && github.repository == 'chongxxl-code/meteo-nove-hrabeci'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

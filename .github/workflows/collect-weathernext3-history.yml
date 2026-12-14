@@ -16,11 +16,12 @@ permissions:
   id-token: write
 
 concurrency:
-  group: meteo-weathernext3-history-writer
+  group: ${{ github.ref == 'refs/heads/main' && 'meteo-weathernext3-history-writer' || format('meteo-weathernext3-history-writer-{0}', github.ref) }}
   cancel-in-progress: false
 
 jobs:
   collect:
+    if: github.ref == 'refs/heads/main' && github.repository == 'chongxxl-code/meteo-nove-hrabeci'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:

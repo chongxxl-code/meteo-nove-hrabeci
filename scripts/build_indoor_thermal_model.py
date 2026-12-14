@@ -5,6 +5,7 @@ import json
 import math
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
+from indoor_state import evaluate as evaluate_indoor, POLICY
 from statistics import median
 from zoneinfo import ZoneInfo
 
@@ -60,44 +61,12 @@ def bucket(dt):
     return int(dt.timestamp() // BUCKET_SECONDS)
 
 
-def resolve_current_indoor_state(latest, collector_status=None, now_utc=None):
-    """Gate current-state claims on a fresh indoor observation and connectivity."""
-    now_utc = now_utc or datetime.now(timezone.utc)
-    collector_status = collector_status if isinstance(collector_status, dict) else {}
-    offline = (
-        collector_status.get("stage") == "device_offline"
-        or collector_status.get("device_online") is False
-    )
-    observed = parse_dt(
-        (latest or {}).get("last_timestamp")
-        or (latest or {}).get("generated_at")
-    ) if isinstance(latest, dict) else None
-    inside_c = as_float((latest or {}).get("latest_indoor_c")) if isinstance(latest, dict) else None
-    age_min = None if observed is None else (now_utc - observed).total_seconds() / 60.0
-    fresh = bool(
-        observed is not None
-        and age_min is not None
-        and 0 <= age_min <= CURRENT_INDOOR_MAX_AGE_MINUTES
-    )
-    ok = bool(inside_c is not None and fresh and not offline)
-    if offline:
-        reason = "EMOS/Tuya explicitly reports the device offline; last stored indoor values are historical, not live state."
-    elif not fresh:
-        reason = "The last indoor observation is too old for a current-state thermal or tempering claim."
-    elif inside_c is None:
-        reason = "The latest indoor temperature is missing."
-    else:
-        reason = None
-    return {
-        "ok": ok,
-        "temperature_c": rounded(inside_c, 1),
-        "observed_at_utc": None if observed is None else observed.isoformat().replace("+00:00", "Z"),
-        "age_minutes": rounded(age_min, 1),
-        "max_age_minutes": CURRENT_INDOOR_MAX_AGE_MINUTES,
-        "device_offline": offline,
-        "collector_stage": collector_status.get("stage"),
-        "reason": reason,
-    }
+def resolve_current_indoor_state(latest, collector_status=None, now_utc=None, publication_status=None):
+    truth = evaluate_indoor(latest, collector_status, publication_status, now=now_utc)
+    return {"ok": truth["can_assess"], "temperature_c": (latest or {}).get("latest_indoor_c"),
+            "observed_at_utc": truth["measured_at"], "age_minutes": truth["measurement_age_minutes"],
+            "max_age_minutes": POLICY["fresh_minutes"], "device_offline": truth["device_state"] == "offline",
+            "collector_stage": (collector_status or {}).get("stage"), "reason": None if truth["can_assess"] else truth["message"]}
 
 
 def forecast_branch_coverage(observed_branches):
@@ -167,7 +136,7 @@ def load_indoor_bins():
     for row in payload.get("points") or []:
         if not isinstance(row, dict):
             continue
-        dt = parse_dt(row.get("timestamp_local"))
+        dt = parse_dt(row.get("measured_at") if row.get("schema_version") == 2 else row.get("timestamp_local"))
         temp = as_float(row.get("indoor_c"))
         if dt is None or temp is None:
             continue
@@ -1627,7 +1596,8 @@ def main():
     current = None
     latest = load_json(DATA / "indoor-latest.json", {})
     collector_status = load_json(DATA / "indoor-collector-status.json", {})
-    current_indoor = resolve_current_indoor_state(latest, collector_status)
+    current_indoor = resolve_current_indoor_state(latest, collector_status,
+                                                publication_status=load_json(DATA / "indoor-publication-status.json", {}))
     tin_now = as_float(current_indoor.get("temperature_c")) if current_indoor.get("ok") else None
     current_outdoor = resolve_current_outdoor_temperature(dwd_status, chmi_status)
     tout_now = as_float(current_outdoor.get("temperature_c"))

@@ -24,11 +24,12 @@ permissions:
   contents: write
 
 concurrency:
-  group: meteo-weathernext-shadow-writer
+  group: ${{ github.ref == 'refs/heads/main' && 'meteo-weathernext-shadow-writer' || format('meteo-weathernext-shadow-writer-{0}', github.ref) }}
   cancel-in-progress: false
 
 jobs:
   collect:
+    if: github.ref == 'refs/heads/main' && github.repository == 'chongxxl-code/meteo-nove-hrabeci'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
