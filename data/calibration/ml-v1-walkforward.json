@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "generated_at_utc": "2026-12-01T23:13:43.758554Z",
+  "generated_at_utc": "2026-12-14T20:57:33.873402Z",
   "ok": true,
   "shadow_only": true,
   "allowed_to_affect_public_forecast": false,
@@ -29,15 +29,15 @@
       "history-2026-11.jsonl.gz",
       "history-2026-12.jsonl.gz"
     ],
-    "history_cases": 50132,
-    "live_archive_cases": 67449,
-    "all_cases": 117581,
-    "first_target_utc": "2025-06-09T00:00:00Z",
-    "last_target_utc": "2026-12-01T22:00:00Z"
+    "history_cases": 51680,
+    "live_archive_cases": 71614,
+    "all_cases": 123294,
+    "first_target_utc": "2025-06-22T00:00:00Z",
+    "last_target_utc": "2026-12-14T20:00:00Z"
   },
   "method": {
     "algorithm": "sklearn HistGradientBoostingRegressor",
-    "sklearn_version": "1.9.1",
+    "sklearn_version": "1.10.0",
     "folds_requested": 5,
     "successful_folds": 5,
     "initial_train_fraction_of_unique_target_times": 0.4,
@@ -56,28 +56,28 @@
     "leakage_guard": "for each fold, training truth_observed_at_utc must be <= earliest issued_at_utc in the test block; target time is used only as fallback when truth observation time is absent"
   },
   "aggregate_metrics": {
-    "n": 105173,
-    "raw_mae_c": 2.163,
-    "deterministic_mae_c": 2.089,
-    "ml_mae_c": 1.615,
-    "raw_bias_c": 0.796,
-    "deterministic_bias_c": 0.345,
-    "ml_bias_c": 0.552,
-    "deterministic_improvement_vs_raw_pct": 3.4,
-    "ml_improvement_vs_raw_pct": 25.3,
-    "ml_improvement_vs_deterministic_pct": 22.7
+    "n": 109954,
+    "raw_mae_c": 2.115,
+    "deterministic_mae_c": 2.166,
+    "ml_mae_c": 1.617,
+    "raw_bias_c": 0.768,
+    "deterministic_bias_c": 0.188,
+    "ml_bias_c": 0.541,
+    "deterministic_improvement_vs_raw_pct": -2.4,
+    "ml_improvement_vs_raw_pct": 23.5,
+    "ml_improvement_vs_deterministic_pct": 25.3
   },
   "folds": [
     {
       "fold": 1,
       "ok": true,
-      "as_of_utc": "2026-01-07T12:00:00Z",
-      "train_first_target_utc": "2025-06-09T00:00:00Z",
-      "train_last_target_utc": "2026-01-07T12:00:00Z",
-      "test_start_utc": "2026-01-10T12:00:00Z",
-      "test_last_target_utc": "2026-03-16T02:00:00Z",
-      "train_cases": 12124,
-      "test_cases": 6204,
+      "as_of_utc": "2026-01-20T11:00:00Z",
+      "train_first_target_utc": "2025-06-22T00:00:00Z",
+      "train_last_target_utc": "2026-01-20T11:00:00Z",
+      "test_start_utc": "2026-01-23T11:00:00Z",
+      "test_last_target_utc": "2026-03-29T01:00:00Z",
+      "train_cases": 13056,
+      "test_cases": 5982,
       "features_used": [
         "model_chmi",
         "model_dwd",
@@ -109,40 +109,40 @@
           "finite_train_n": 0
         }
       ],
-      "minimum_finite_training_cases_per_feature": 121,
+      "minimum_finite_training_cases_per_feature": 130,
       "deterministic_reference_same_fold": {
-        "n": 6204,
-        "raw_mae_c": 1.951,
-        "raw_bias_c": 0.065,
-        "bias_corrected_mae_c": 1.87,
-        "bias_corrected_bias_c": 0.386,
-        "mae_improvement_pct": 4.2
+        "n": 5982,
+        "raw_mae_c": 2.033,
+        "raw_bias_c": 0.475,
+        "bias_corrected_mae_c": 1.976,
+        "bias_corrected_bias_c": 0.825,
+        "mae_improvement_pct": 2.8
       },
       "metrics": {
-        "n": 6204,
-        "raw_mae_c": 1.951,
-        "deterministic_mae_c": 1.87,
-        "ml_mae_c": 1.763,
-        "raw_bias_c": 0.065,
-        "deterministic_bias_c": 0.386,
-        "ml_bias_c": 0.851,
-        "deterministic_improvement_vs_raw_pct": 4.2,
-        "ml_improvement_vs_raw_pct": 9.6,
-        "ml_improvement_vs_deterministic_pct": 5.7
+        "n": 5982,
+        "raw_mae_c": 2.033,
+        "deterministic_mae_c": 1.976,
+        "ml_mae_c": 1.745,
+        "raw_bias_c": 0.475,
+        "deterministic_bias_c": 0.825,
+        "ml_bias_c": 0.791,
+        "deterministic_improvement_vs_raw_pct": 2.8,
+        "ml_improvement_vs_raw_pct": 14.2,
+        "ml_improvement_vs_deterministic_pct": 11.7
       },
       "ml_beats_deterministic": true,
-      "ml_improvement_vs_deterministic_pct": 5.7
+      "ml_improvement_vs_deterministic_pct": 11.7
     },
     {
       "fold": 2,
       "ok": true,
-      "as_of_utc": "2026-03-13T03:00:00Z",
-      "train_first_target_utc": "2025-06-09T00:00:00Z",
-      "train_last_target_utc": "2026-03-13T03:00:00Z",
-      "test_start_utc": "2026-03-16T03:00:00Z",
-      "test_last_target_utc": "2026-05-21T22:00:00Z",
-      "train_cases": 18328,
-      "test_cases": 5194,
+      "as_of_utc": "2026-03-28T02:00:00Z",
+      "train_first_target_utc": "2025-06-22T00:00:00Z",
+      "train_last_target_utc": "2026-03-28T02:00:00Z",
+      "test_start_utc": "2026-03-29T02:00:00Z",
+      "test_last_target_utc": "2026-06-03T21:00:00Z",
+      "train_cases": 19299,
+      "test_cases": 5416,
       "features_used": [
         "model_chmi",
         "model_dwd",
@@ -174,40 +174,40 @@
           "finite_train_n": 0
         }
       ],
-      "minimum_finite_training_cases_per_feature": 183,
+      "minimum_finite_training_cases_per_feature": 192,
       "deterministic_reference_same_fold": {
-        "n": 5194,
-        "raw_mae_c": 2.194,
-        "raw_bias_c": 0.56,
-        "bias_corrected_mae_c": 2.059,
-        "bias_corrected_bias_c": 0.648,
-        "mae_improvement_pct": 6.2
+        "n": 5416,
+        "raw_mae_c": 2.2,
+        "raw_bias_c": 0.495,
+        "bias_corrected_mae_c": 2.022,
+        "bias_corrected_bias_c": 0.555,
+        "mae_improvement_pct": 8.1
       },
       "metrics": {
-        "n": 5194,
-        "raw_mae_c": 2.194,
-        "deterministic_mae_c": 2.059,
-        "ml_mae_c": 1.777,
-        "raw_bias_c": 0.56,
-        "deterministic_bias_c": 0.648,
-        "ml_bias_c": -0.668,
-        "deterministic_improvement_vs_raw_pct": 6.2,
-        "ml_improvement_vs_raw_pct": 19.0,
-        "ml_improvement_vs_deterministic_pct": 13.7
+        "n": 5416,
+        "raw_mae_c": 2.2,
+        "deterministic_mae_c": 2.022,
+        "ml_mae_c": 1.594,
+        "raw_bias_c": 0.495,
+        "deterministic_bias_c": 0.555,
+        "ml_bias_c": -0.05,
+        "deterministic_improvement_vs_raw_pct": 8.1,
+        "ml_improvement_vs_raw_pct": 27.6,
+        "ml_improvement_vs_deterministic_pct": 21.2
       },
       "ml_beats_deterministic": true,
-      "ml_improvement_vs_deterministic_pct": 13.7
+      "ml_improvement_vs_deterministic_pct": 21.2
     },
     {
       "fold": 3,
       "ok": true,
-      "as_of_utc": "2026-05-18T23:00:00Z",
-      "train_first_target_utc": "2025-06-09T00:00:00Z",
-      "train_last_target_utc": "2026-05-18T23:00:00Z",
-      "test_start_utc": "2026-05-21T23:00:00Z",
-      "test_last_target_utc": "2026-07-25T14:00:00Z",
-      "train_cases": 23522,
-      "test_cases": 7702,
+      "as_of_utc": "2026-05-31T22:00:00Z",
+      "train_first_target_utc": "2025-06-22T00:00:00Z",
+      "train_last_target_utc": "2026-05-31T22:00:00Z",
+      "test_start_utc": "2026-06-03T22:00:00Z",
+      "test_last_target_utc": "2026-08-07T12:00:00Z",
+      "train_cases": 24454,
+      "test_cases": 8318,
       "features_used": [
         "model_chmi",
         "model_dwd",
@@ -239,40 +239,40 @@
           "finite_train_n": 0
         }
       ],
-      "minimum_finite_training_cases_per_feature": 235,
+      "minimum_finite_training_cases_per_feature": 244,
       "deterministic_reference_same_fold": {
-        "n": 7702,
-        "raw_mae_c": 1.961,
-        "raw_bias_c": 0.343,
-        "bias_corrected_mae_c": 1.801,
-        "bias_corrected_bias_c": 0.313,
-        "mae_improvement_pct": 8.2
+        "n": 8318,
+        "raw_mae_c": 2.046,
+        "raw_bias_c": 0.616,
+        "bias_corrected_mae_c": 1.918,
+        "bias_corrected_bias_c": 0.556,
+        "mae_improvement_pct": 6.3
       },
       "metrics": {
-        "n": 7702,
-        "raw_mae_c": 1.961,
-        "deterministic_mae_c": 1.801,
-        "ml_mae_c": 1.382,
-        "raw_bias_c": 0.343,
-        "deterministic_bias_c": 0.313,
-        "ml_bias_c": 0.047,
-        "deterministic_improvement_vs_raw_pct": 8.2,
-        "ml_improvement_vs_raw_pct": 29.5,
-        "ml_improvement_vs_deterministic_pct": 23.2
+        "n": 8318,
+        "raw_mae_c": 2.046,
+        "deterministic_mae_c": 1.918,
+        "ml_mae_c": 1.522,
+        "raw_bias_c": 0.616,
+        "deterministic_bias_c": 0.556,
+        "ml_bias_c": 0.468,
+        "deterministic_improvement_vs_raw_pct": 6.3,
+        "ml_improvement_vs_raw_pct": 25.6,
+        "ml_improvement_vs_deterministic_pct": 20.6
       },
       "ml_beats_deterministic": true,
-      "ml_improvement_vs_deterministic_pct": 23.2
+      "ml_improvement_vs_deterministic_pct": 20.6
     },
     {
       "fold": 4,
       "ok": true,
-      "as_of_utc": "2026-07-22T15:00:00Z",
-      "train_first_target_utc": "2025-06-09T00:00:00Z",
-      "train_last_target_utc": "2026-07-22T15:00:00Z",
-      "test_start_utc": "2026-07-25T15:00:00Z",
-      "test_last_target_utc": "2026-09-28T06:00:00Z",
-      "train_cases": 31082,
-      "test_cases": 40590,
+      "as_of_utc": "2026-08-04T13:00:00Z",
+      "train_first_target_utc": "2025-06-22T00:00:00Z",
+      "train_last_target_utc": "2026-08-04T13:00:00Z",
+      "test_start_utc": "2026-08-07T13:00:00Z",
+      "test_last_target_utc": "2026-10-11T04:00:00Z",
+      "train_cases": 32630,
+      "test_cases": 49802,
       "features_used": [
         "model_chmi",
         "model_dwd",
@@ -304,40 +304,40 @@
           "finite_train_n": 0
         }
       ],
-      "minimum_finite_training_cases_per_feature": 310,
+      "minimum_finite_training_cases_per_feature": 326,
       "deterministic_reference_same_fold": {
-        "n": 40590,
-        "raw_mae_c": 2.292,
-        "raw_bias_c": 1.329,
-        "bias_corrected_mae_c": 2.085,
-        "bias_corrected_bias_c": 1.056,
-        "mae_improvement_pct": 9.0
+        "n": 49802,
+        "raw_mae_c": 2.519,
+        "raw_bias_c": 1.482,
+        "bias_corrected_mae_c": 2.256,
+        "bias_corrected_bias_c": 1.08,
+        "mae_improvement_pct": 10.4
       },
       "metrics": {
-        "n": 40590,
-        "raw_mae_c": 2.292,
-        "deterministic_mae_c": 2.085,
-        "ml_mae_c": 1.713,
-        "raw_bias_c": 1.329,
-        "deterministic_bias_c": 1.056,
-        "ml_bias_c": 1.119,
-        "deterministic_improvement_vs_raw_pct": 9.0,
-        "ml_improvement_vs_raw_pct": 25.3,
-        "ml_improvement_vs_deterministic_pct": 17.8
+        "n": 49802,
+        "raw_mae_c": 2.519,
+        "deterministic_mae_c": 2.256,
+        "ml_mae_c": 1.839,
+        "raw_bias_c": 1.482,
+        "deterministic_bias_c": 1.08,
+        "ml_bias_c": 1.16,
+        "deterministic_improvement_vs_raw_pct": 10.4,
+        "ml_improvement_vs_raw_pct": 27.0,
+        "ml_improvement_vs_deterministic_pct": 18.5
       },
       "ml_beats_deterministic": true,
-      "ml_improvement_vs_deterministic_pct": 17.8
+      "ml_improvement_vs_deterministic_pct": 18.5
     },
     {
       "fold": 5,
       "ok": true,
-      "as_of_utc": "2026-09-25T07:00:00Z",
-      "train_first_target_utc": "2025-06-09T00:00:00Z",
-      "train_last_target_utc": "2026-09-25T07:00:00Z",
-      "test_start_utc": "2026-09-28T07:00:00Z",
-      "test_last_target_utc": "2026-12-01T22:00:00Z",
-      "train_cases": 68294,
-      "test_cases": 45483,
+      "as_of_utc": "2026-10-08T05:00:00Z",
+      "train_first_target_utc": "2025-06-22T00:00:00Z",
+      "train_last_target_utc": "2026-10-08T05:00:00Z",
+      "test_start_utc": "2026-10-11T05:00:00Z",
+      "test_last_target_utc": "2026-12-14T20:00:00Z",
+      "train_cases": 81027,
+      "test_cases": 40436,
       "features_used": [
         "model_chmi",
         "model_dwd",
@@ -362,36 +362,36 @@
         "target_doy_cos"
       ],
       "features_dropped_for_training_coverage": [],
-      "minimum_finite_training_cases_per_feature": 682,
+      "minimum_finite_training_cases_per_feature": 810,
       "deterministic_reference_same_fold": {
-        "n": 45483,
-        "raw_mae_c": 2.107,
-        "raw_bias_c": 0.525,
-        "bias_corrected_mae_c": 2.175,
-        "bias_corrected_bias_c": -0.325,
-        "mae_improvement_pct": -3.2
+        "n": 40436,
+        "raw_mae_c": 1.632,
+        "raw_bias_c": 0.0,
+        "bias_corrected_mae_c": 2.153,
+        "bias_corrected_bias_c": -1.129,
+        "mae_improvement_pct": -31.9
       },
       "metrics": {
-        "n": 45483,
-        "raw_mae_c": 2.107,
-        "deterministic_mae_c": 2.175,
-        "ml_mae_c": 1.529,
-        "raw_bias_c": 0.525,
-        "deterministic_bias_c": -0.325,
-        "ml_bias_c": 0.229,
-        "deterministic_improvement_vs_raw_pct": -3.2,
-        "ml_improvement_vs_raw_pct": 27.4,
-        "ml_improvement_vs_deterministic_pct": 29.7
+        "n": 40436,
+        "raw_mae_c": 1.632,
+        "deterministic_mae_c": 2.153,
+        "ml_mae_c": 1.348,
+        "raw_bias_c": 0.0,
+        "deterministic_bias_c": -1.129,
+        "ml_bias_c": -0.165,
+        "deterministic_improvement_vs_raw_pct": -31.9,
+        "ml_improvement_vs_raw_pct": 17.4,
+        "ml_improvement_vs_deterministic_pct": 37.4
       },
       "ml_beats_deterministic": true,
-      "ml_improvement_vs_deterministic_pct": 29.7
+      "ml_improvement_vs_deterministic_pct": 37.4
     }
   ],
   "gate": {
     "fold_wins": 5,
     "required_fold_wins": 4,
-    "worst_fold_improvement_vs_deterministic_pct": 5.7,
-    "aggregate_improvement_vs_deterministic_pct": 22.7,
+    "worst_fold_improvement_vs_deterministic_pct": 11.7,
+    "aggregate_improvement_vs_deterministic_pct": 25.3,
     "stable_walk_forward_win": true,
     "rule": "ML must beat deterministic baseline in at least 80% of successful folds, improve aggregate MAE by at least 3%, and no fold may be worse by 5% or more.",
     "production_eligible": false,
