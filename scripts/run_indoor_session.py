@@ -6,6 +6,7 @@ The publisher can be tested against a disposable local bare Git repository.
 from __future__ import annotations
 
 import json
+import base64
 import os
 import signal
 import subprocess
@@ -30,20 +31,17 @@ def git(root, *args, check=True):
     return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, check=check, timeout=90)
 
 
-def merge_pending(path, pending):
+def merged_pending_bytes(name, remote, pending):
     """Preserve remote archive bytes; append only records absent from that archive.
 
     Concurrent derived-history writers are merged by timestamp; ordinary summaries
     keep the newer generated_at. No original archive file is deleted or truncated.
     """
-    if not path.exists():
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(pending)
-        return
-    remote = path.read_bytes()
+    if remote is None:
+        return pending
     if remote == pending:
-        return
-    if path.suffix == ".jsonl":
+        return remote
+    if Path(name).suffix == ".jsonl":
         from collect_indoor_emos import event_key
         def key(line):
             try:
@@ -57,24 +55,36 @@ def merge_pending(path, pending):
             if line and key(line) not in known:
                 known.add(key(line)); added.append(line)
         if added:
-            value = remote + (b"\n" if remote and not remote.endswith(b"\n") else b"") + b"\n".join(added) + b"\n"
-            temporary = path.with_suffix(path.suffix + ".tmp")
-            temporary.write_bytes(value); temporary.replace(path)
-        return
+            return remote + (b"\n" if remote and not remote.endswith(b"\n") else b"") + b"\n".join(added) + b"\n"
+        return remote
     ours, theirs = json.loads(pending), json.loads(remote)
-    if path.name == "indoor-history.json":
+    if Path(name).name == "indoor-history.json":
         points = {row["timestamp_local"]: row for row in theirs.get("points", [])}
         points.update({row["timestamp_local"]: row for row in ours.get("points", [])})
         # Offset strings sort incorrectly during the repeated autumn hour.
         ours["points"] = sorted(points.values(), key=lambda row: (
             parse_instant(row["timestamp_local"], legacy_local=True).timestamp()
             if parse_instant(row["timestamp_local"], legacy_local=True) else float("-inf")))
-    elif path.name not in ("indoor-session-status.json", "indoor-publication-status.json"):
+    else:
         older = parse_instant(ours.get("generated_at") or ours.get("generated_at_utc"))
         newer = parse_instant(theirs.get("generated_at") or theirs.get("generated_at_utc"))
         if older and newer and newer > older:
-            return
-    atomic_json(path, ours)
+            return remote
+    return (json.dumps(ours, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode("utf-8")
+
+
+def merge_pending(path, pending):
+    remote = path.read_bytes() if path.exists() else None
+    value = merged_pending_bytes(path.name, remote, pending)
+    if value == remote:
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + ".tmp")
+    with temporary.open("wb") as handle:
+        handle.write(value)
+        handle.flush()
+        os.fsync(handle.fileno())
+    temporary.replace(path)
 
 
 class Publisher:
@@ -84,19 +94,33 @@ class Publisher:
         self.receipt_file = self.spool / "receipt.json"
         self.receipt = read_json(self.receipt_file) or read_json(self.root / "data/indoor-publication-status.json")
         self.pending = {}
+        self.pending_file = self.spool / "pending.json"
+        if self.pending_file.exists():
+            # A corrupt checkpoint must stop startup, not silently lose its rows.
+            saved = json.loads(self.pending_file.read_text(encoding="utf-8"))
+            self.pending = {name: base64.b64decode(value, validate=True) for name, value in saved.items()}
+        self.synchronized = not bool(self.pending)
 
     def capture(self):
+        captured = dict(self.pending)
         for name in PUBLIC_FILES + [p.relative_to(self.root).as_posix() for p in (self.root / "data/indoor-cloud").glob("*.jsonl")]:
             path = self.root / name
             if path.exists():
-                self.pending[name] = path.read_bytes()
+                # A reset/replay may have restored only part of the checkout.
+                # Union archives with the previous buffer, never replace them.
+                captured[name] = merged_pending_bytes(name, captured.get(name), path.read_bytes())
+        atomic_json(self.pending_file, {name: base64.b64encode(value).decode("ascii") for name, value in captured.items()})
+        self.pending = captured  # A failed read/merge/checkpoint leaves the old buffer intact.
 
     def refresh(self):
+        self.synchronized = False
         try:
+            self.capture()  # Capture before any destructive local reset.
             git(self.root, "fetch", "origin", "main")
             git(self.root, "reset", "--hard", "origin/main")
             for name, value in self.pending.items():
                 merge_pending(self.root / name, value)
+            self.synchronized = True
             return True
         except (subprocess.SubprocessError, OSError, ValueError):
             self.failed("publication_sync")
@@ -119,15 +143,18 @@ class Publisher:
         return False
 
     def _publish(self):
+        if not self.synchronized and not self.refresh():
+            return False  # Never stage or push a partially restored checkout.
         self.stage_status()
         self.capture()
         for attempt in range(3):
             paths = [name for name in self.pending if (self.root / name).exists()]
             if paths:
                 git(self.root, "add", "--", *paths)
-            if git(self.root, "diff", "--cached", "--quiet", check=False).returncode == 0:
-                return True
-            git(self.root, "commit", "-m", "data: indoor live " + iso(utc_now()))
+            if git(self.root, "diff", "--cached", "--quiet", check=False).returncode != 0:
+                git(self.root, "commit", "-m", "data: indoor live " + iso(utc_now()))
+            # An unchanged index can still have an unpushed commit from a failed
+            # attempt. Only a successful push acknowledges publication.
             for push_attempt in range(6):
                 result = git(self.root, "push", "origin", "HEAD:main", check=False)
                 if result.returncode == 0:
@@ -136,6 +163,7 @@ class Publisher:
                                     "last_result": {"ok": True},
                                     "last_error": self.receipt.get("last_error")}
                     atomic_json(self.receipt_file, self.receipt)
+                    atomic_json(self.pending_file, {})
                     self.pending = {}
                     return True
                 message = (result.stdout + result.stderr).lower()
@@ -231,7 +259,9 @@ def run_session(root, spool, *, cycles=44, interval=420, collect=None, auxiliary
     collector.ROOT, collector.DATA = root, root / "data"
     collect = collect or collector.run
     publisher = publisher or Publisher(root, spool)
-    publisher.refresh()
+    if not publisher.refresh():
+        print('{"session_start":"refused","category":"publication_sync"}', flush=True)
+        return 1
     session = SessionDiagnostics(root / "data/indoor-session-status.json",
                                  os.getenv("GITHUB_RUN_ID", "local") + ":" + os.getenv("GITHUB_RUN_ATTEMPT", "1"),
                                  run_created_at=created_at, job_started_at=job_started_at)
@@ -242,7 +272,9 @@ def run_session(root, spool, *, cycles=44, interval=420, collect=None, auxiliary
             if time.monotonic() - started > 345 * 60 - interval:
                 reason = "deadline_headroom"; break
             if cycle > 1:
-                publisher.refresh()
+                if not publisher.refresh():
+                    reason, result = "publication_sync", 1
+                    break
             rc = collect()
             status = read_json(root / "data/indoor-collector-status.json")
             session.cycle(rc, status)
