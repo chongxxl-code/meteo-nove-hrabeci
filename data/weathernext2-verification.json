@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at_utc": "2026-12-17T06:36:05.596274Z",
+  "generated_at_utc": "2026-12-17T13:45:28.951926Z",
   "status": "evaluation_ready",
   "mode": "shadow_only",
   "model": "google_weathernext2_ensemble",
@@ -21,13 +21,13 @@
     "warning": "Native WeatherNext 2 does not resolve the true continuous nightly minimum. Do not treat native-night samples as an interpolated hourly minimum."
   },
   "coverage": {
-    "forecast_runs": 83,
-    "matched_cases": 407,
+    "forecast_runs": 84,
+    "matched_cases": 408,
     "operational_cases": 303,
-    "retrospective_only_cases": 104,
+    "retrospective_only_cases": 105,
     "operational_night_native_cases": 150,
-    "sohland_temperature_observations": 17130,
-    "chmi_temperature_observations": 16022
+    "sohland_temperature_observations": 17178,
+    "chmi_temperature_observations": 16070
   },
   "overall_operational_temperature": {
     "n": 303,
@@ -51,10 +51,10 @@
   "lead_hours": {
     "6": {
       "retrospective_model_lead": {
-        "n": 83,
+        "n": 84,
         "enough_data": true,
-        "mae_c": 1.679,
-        "bias_c": -0.151
+        "mae_c": 1.681,
+        "bias_c": -0.171
       },
       "operational": {
         "n": 0,
@@ -191,6 +191,23 @@
     }
   },
   "recent_cases": [
+    {
+      "model": "google_weathernext2_ensemble_mean_shadow",
+      "model_run_initialization_utc": "2026-12-17T00:00:00Z",
+      "model_run_available_utc": "2026-12-17T09:38:05Z",
+      "target_at_utc": "2026-12-17T06:00:00Z",
+      "model_lead_h": 6,
+      "operational_lead_h_at_availability": -3.63,
+      "operationally_scoreable": false,
+      "forecast_c": 1.567,
+      "observed_c": 3.4,
+      "error_c": -1.833,
+      "frost_probability": 0.0,
+      "night_native_sample": true,
+      "verification_source": "dwd_sohland_10min",
+      "station": "Sohland/Spree",
+      "station_distance_km": 4.89
+    },
     {
       "model": "google_weathernext2_ensemble_mean_shadow",
       "model_run_initialization_utc": "2026-12-16T12:00:00Z",
@@ -1529,23 +1546,6 @@
       "observed_c": 0.3,
       "error_c": 0.127,
       "frost_probability": 0.2969,
-      "night_native_sample": false,
-      "verification_source": "dwd_sohland_10min",
-      "station": "Sohland/Spree",
-      "station_distance_km": 4.89
-    },
-    {
-      "model": "google_weathernext2_ensemble_mean_shadow",
-      "model_run_initialization_utc": "2026-12-03T12:00:00Z",
-      "model_run_available_utc": "2026-12-03T22:17:40Z",
-      "target_at_utc": "2026-12-06T12:00:00Z",
-      "model_lead_h": 72,
-      "operational_lead_h_at_availability": 61.71,
-      "operationally_scoreable": true,
-      "forecast_c": 0.434,
-      "observed_c": 0.3,
-      "error_c": 0.134,
-      "frost_probability": 0.3594,
       "night_native_sample": false,
       "verification_source": "dwd_sohland_10min",
       "station": "Sohland/Spree",
