@@ -5,7 +5,7 @@
     "lat": 51.0162,
     "lon": 14.4398
   },
-  "computed_at_local": "2026-12-18T00:22:05.865905+01:00",
+  "computed_at_local": "2026-12-18T03:33:32.420258+01:00",
   "alerts": [
     {
       "id": "storm",
@@ -39,7 +39,7 @@
       "rank": 0,
       "headline": "bez zvýšeného rizika",
       "reasons": [
-        "modely nyní neukazují nebezpečné nárazy"
+        "modelový konsenzus nárazů do 12 h ~44 km/h"
       ],
       "confidence": "medium"
     },
@@ -65,7 +65,7 @@
       "rank": 0,
       "headline": "bez zvýšeného rizika",
       "reasons": [
-        "modely nyní neukazují výrazné horko"
+        "modelový konsenzus maxima do 12 h ~2.7 °C"
       ],
       "confidence": "medium"
     },
@@ -73,11 +73,11 @@
       "id": "frost",
       "name": "Mráz",
       "icon": "❄️",
-      "level": "green",
-      "rank": 0,
-      "headline": "bez rizika",
+      "level": "orange",
+      "rank": 2,
+      "headline": "riziko mrazu",
       "reasons": [
-        "bez lokálního mrazového signálu"
+        "nejnižší modelový scénář do 12 h ~-0.1 °C"
       ],
       "confidence": "medium",
       "note": "Později se práh upraví podle lokální chladové predispozice NH-REF."
@@ -87,33 +87,48 @@
     "models": [
       {
         "name": "ICON-D2",
-        "ok": false,
-        "error": "HTTP Error 429: Too Many Requests"
+        "ok": true,
+        "max_temp_12h": 2.7,
+        "min_temp_12h": 0.9,
+        "max_precip_1h_12h": 0.0,
+        "precip_sum_6h": 0.0,
+        "max_gust_12h": 27.7,
+        "max_cape_12h": 0.0
       },
       {
         "name": "ALADIN",
-        "ok": false,
-        "error": "HTTP Error 429: Too Many Requests"
+        "ok": true,
+        "max_temp_12h": 2.4,
+        "min_temp_12h": 0.7,
+        "max_precip_1h_12h": 0.0,
+        "precip_sum_6h": 0.0,
+        "max_gust_12h": 40.3,
+        "max_cape_12h": 0.0
       },
       {
         "name": "ECMWF",
-        "ok": false,
-        "error": "HTTP Error 429: Too Many Requests"
+        "ok": true,
+        "max_temp_12h": 1.7,
+        "min_temp_12h": -0.1,
+        "max_precip_1h_12h": 0.07,
+        "precip_sum_6h": 0.0,
+        "max_gust_12h": 43.9,
+        "max_cape_12h": 0.0
       }
     ],
     "rain": {
-      "rain_7d_mm": 44.9,
-      "rain_14d_mm": 69.5,
+      "rain_7d_mm": 41.6,
+      "rain_14d_mm": 69.4,
       "rain_30d_mm": 97.5,
-      "latest_observation_utc": "2026-12-17T20:40:00+00:00",
+      "latest_observation_utc": "2026-12-17T23:40:00+00:00",
       "interval_counts": {
-        "7": 863,
-        "14": 1744,
-        "30": 3892
+        "7": 865,
+        "14": 1746,
+        "30": 3894
       },
       "coverage_fraction": {
-        "7": 0.856,
-        "14": 0.865,
+        "7": 0.858,
+        "14": 0.866,
         "30": 0.901
       }
     },
@@ -128,8 +143,8 @@
       "ok": true,
       "provider": "RainViewer",
       "latest": {
-        "time_unix": 1797549600,
-        "time_local": "2026-12-18T00:20:00+01:00",
+        "time_unix": 1797561000,
+        "time_local": "2026-12-18T03:30:00+01:00",
         "max_dbz": {
           "10km": -32,
           "25km": -32,
@@ -140,18 +155,8 @@
       "trend_30m": "unknown",
       "frames": [
         {
-          "time_unix": 1797547800,
-          "time_local": "2026-12-17T23:50:00+01:00",
-          "max_dbz": {
-            "10km": -32,
-            "25km": -32,
-            "50km": -1
-          },
-          "nearest_35dbz_km": null
-        },
-        {
-          "time_unix": 1797548400,
-          "time_local": "2026-12-18T00:00:00+01:00",
+          "time_unix": 1797559200,
+          "time_local": "2026-12-18T03:00:00+01:00",
           "max_dbz": {
             "10km": -32,
             "25km": -32,
@@ -160,8 +165,8 @@
           "nearest_35dbz_km": null
         },
         {
-          "time_unix": 1797549000,
-          "time_local": "2026-12-18T00:10:00+01:00",
+          "time_unix": 1797559800,
+          "time_local": "2026-12-18T03:10:00+01:00",
           "max_dbz": {
             "10km": -32,
             "25km": -32,
@@ -170,8 +175,18 @@
           "nearest_35dbz_km": null
         },
         {
-          "time_unix": 1797549600,
-          "time_local": "2026-12-18T00:20:00+01:00",
+          "time_unix": 1797560400,
+          "time_local": "2026-12-18T03:20:00+01:00",
+          "max_dbz": {
+            "10km": -32,
+            "25km": -32,
+            "50km": -3
+          },
+          "nearest_35dbz_km": null
+        },
+        {
+          "time_unix": 1797561000,
+          "time_local": "2026-12-18T03:30:00+01:00",
           "max_dbz": {
             "10km": -32,
             "25km": -32,
@@ -301,37 +316,24 @@
       "ok": true
     },
     "radar_nowcast": {
-      "ok": true,
-      "computed_at_utc": "2026-12-17T23:21:24.697928Z",
-      "age_min": 1.0,
-      "relation": "pohyb_neurcity",
-      "confidence": "medium",
-      "nearest_precip_km": 69.5,
-      "eta_min": null,
-      "motion": {
-        "bearing_deg": 180.0,
-        "compass": "J",
-        "speed_kmh": 0.0,
-        "pair_count": 3,
-        "angle_spread_deg": 16.4,
-        "speed_spread_px_min": 0.125,
-        "phase_peak_ratio_median": 1.788
-      }
+      "ok": false,
+      "status": "stale_or_unavailable",
+      "age_min": 0.8
     },
     "chmi_radar": {
       "ok": true,
       "provider": "ČHMÚ OpenData / CZRAD",
       "status": "operational",
-      "computed_at_utc": "2026-12-17T23:21:59.972410Z",
-      "latest_observed_at_utc": "2026-12-17T23:20:00Z",
+      "computed_at_utc": "2026-12-18T02:33:26.924246Z",
+      "latest_observed_at_utc": "2026-12-18T02:30:00Z",
       "max_age_min": 20.0,
       "products": {
         "maxz": {
           "ok": true,
           "product": "maxz",
-          "source_file": "T_PABV23_C_OKPR_20261217232000.hdf",
-          "observed_at_utc": "2026-12-17T23:20:00Z",
-          "age_min": 2.0,
+          "source_file": "T_PABV23_C_OKPR_20261218023000.hdf",
+          "observed_at_utc": "2026-12-18T02:30:00Z",
+          "age_min": 3.4,
           "quantity": "DBZH",
           "grid_shape": [
             378,
@@ -357,9 +359,9 @@
         "pseudocappi2km": {
           "ok": true,
           "product": "pseudocappi2km",
-          "source_file": "T_PANV23_C_OKPR_20261217232000.hdf",
-          "observed_at_utc": "2026-12-17T23:20:00Z",
-          "age_min": 2.0,
+          "source_file": "T_PANV23_C_OKPR_20261218023000.hdf",
+          "observed_at_utc": "2026-12-18T02:30:00Z",
+          "age_min": 3.4,
           "quantity": "DBZH",
           "grid_shape": [
             378,
@@ -387,7 +389,7 @@
     "chmi_radar_forecast": {
       "ok": true,
       "provider": "ČHMÚ OpenData / CZRAD COTREC",
-      "age_min": 2.4,
+      "age_min": 3.7,
       "chmi_arrival_lead_min": null,
       "chmi_strong_arrival_lead_min": null,
       "peak_dbz_25km_next60": null,
@@ -399,5 +401,5 @@
   },
   "method_note": "Deterministic local rules first; AI may explain these outputs but does not invent the warning state. Thresholds will be calibrated against the local archive over time.",
   "safety_note": "This is an experimental local observatory, not a replacement for official emergency warnings.",
-  "_fingerprint": "b353c765e9c1e5c663bf951d8d777fbbc8043886b76f8ada4a4895f8337533fc"
+  "_fingerprint": "af46c8671425249392d817bc48f860857110949d220f0d656ae666ec5535d333"
 }
