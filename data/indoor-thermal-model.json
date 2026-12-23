@@ -1,6 +1,6 @@
 {
   "schema": 9,
-  "generated_at": "2026-12-23T19:23:39.714485Z",
+  "generated_at": "2026-12-23T20:07:34.479998Z",
   "status": "preliminary_learning",
   "validated_for_heating_control": false,
   "prediction_ready": true,
@@ -9,10 +9,10 @@
   "analysis_window_hours": 6,
   "fit_basis": "nighttime windows",
   "coverage_days": 95.88,
-  "indoor_raw_points": 34439,
+  "indoor_raw_points": 34449,
   "indoor_history_first_timestamp": "2026-09-25T24:00:00",
-  "indoor_history_last_timestamp": "2026-12-23T19:23:17Z",
-  "indoor_30m_bins": 4564,
+  "indoor_history_last_timestamp": "2026-12-23T20:07:11Z",
+  "indoor_30m_bins": 4566,
   "weather_30m_bins": 6028,
   "paired_candidate_bins": 4555,
   "fit_samples": 91,
@@ -22,7 +22,7 @@
     "contract": "source + last_sample_at + expected_interval + observed_count + expected_count + gap + stale + coverage",
     "indoor_30m": {
       "source": "EMOS/Tuya indoor history",
-      "last_sample_at": "2026-12-23T19:23:17Z",
+      "last_sample_at": "2026-12-23T20:07:11Z",
       "expected_interval_minutes": 30,
       "stale": false,
       "observed_count": 4559,
@@ -63,9 +63,9 @@
   },
   "current_indoor_state": {
     "ok": true,
-    "temperature_c": 12.0,
-    "observed_at_utc": "2026-12-23T19:21:01Z",
-    "age_minutes": 2.6333333333333333,
+    "temperature_c": 11.9,
+    "observed_at_utc": "2026-12-23T20:01:00Z",
+    "age_minutes": 6.566666666666666,
     "max_age_minutes": 20,
     "device_offline": false,
     "collector_stage": "completed",
@@ -88,7 +88,7 @@
           "station": "Sohland/Spree",
           "temperature_c": 3.7,
           "observed_at_utc": "2026-12-23T16:20:00Z",
-          "age_minutes": 183.7,
+          "age_minutes": 227.6,
           "fresh": false
         },
         {
@@ -96,7 +96,7 @@
           "station": "Varnsdorf",
           "temperature_c": 3.5,
           "observed_at_utc": "2026-12-23T16:50:00Z",
-          "age_minutes": 153.7,
+          "age_minutes": 197.6,
           "fresh": false
         }
       ],
@@ -186,8 +186,8 @@
   "current_passive_estimate": null,
   "passive_forecast": {
     "mode": "no_active_heating",
-    "start_timestamp_local": "2026-12-23T20:21:01+01:00",
-    "start_inside_c": 12.0,
+    "start_timestamp_local": "2026-12-23T21:01:00+01:00",
+    "start_inside_c": 11.9,
     "weather_models": [
       "chmi",
       "dwd",
@@ -209,60 +209,60 @@
     "horizons": [
       {
         "hours": 12,
-        "timestamp_local": "2026-12-24T08:00:00+01:00",
+        "timestamp_local": "2026-12-24T09:00:00+01:00",
         "observed_model_branches": 3,
         "expected_model_branches": 3,
         "model_branch_coverage": 1.0,
         "coverage_sufficient": true,
-        "inside_median_c": 11.5,
-        "inside_q25_c": 11.3,
-        "inside_q75_c": 11.7,
+        "inside_median_c": 11.4,
+        "inside_q25_c": 11.2,
+        "inside_q75_c": 11.6,
         "inside_min_scenario_c": 11.2,
-        "inside_max_scenario_c": 11.7,
-        "outside_model_median_c": 5.4,
+        "inside_max_scenario_c": 11.6,
+        "outside_model_median_c": 5.9,
         "scenario_count": 9
       },
       {
         "hours": 24,
-        "timestamp_local": "2026-12-24T20:00:00+01:00",
+        "timestamp_local": "2026-12-24T21:00:00+01:00",
         "observed_model_branches": 3,
         "expected_model_branches": 3,
         "model_branch_coverage": 1.0,
         "coverage_sufficient": true,
         "inside_median_c": 11.1,
-        "inside_q25_c": 10.8,
-        "inside_q75_c": 11.4,
-        "inside_min_scenario_c": 10.7,
+        "inside_q25_c": 10.7,
+        "inside_q75_c": 11.3,
+        "inside_min_scenario_c": 10.6,
         "inside_max_scenario_c": 11.4,
-        "outside_model_median_c": 5.5,
+        "outside_model_median_c": 5.3,
         "scenario_count": 9
       },
       {
         "hours": 36,
-        "timestamp_local": "2026-12-25T08:00:00+01:00",
+        "timestamp_local": "2026-12-25T09:00:00+01:00",
         "observed_model_branches": 3,
         "expected_model_branches": 3,
         "model_branch_coverage": 1.0,
         "coverage_sufficient": true,
-        "inside_median_c": 10.8,
-        "inside_q25_c": 10.3,
-        "inside_q75_c": 11.1,
-        "inside_min_scenario_c": 10.2,
-        "inside_max_scenario_c": 11.2,
-        "outside_model_median_c": 4.3,
+        "inside_median_c": 10.7,
+        "inside_q25_c": 10.2,
+        "inside_q75_c": 11.0,
+        "inside_min_scenario_c": 10.1,
+        "inside_max_scenario_c": 11.1,
+        "outside_model_median_c": 4.4,
         "scenario_count": 9
       },
       {
         "hours": 48,
-        "timestamp_local": "2026-12-25T20:00:00+01:00",
+        "timestamp_local": "2026-12-25T21:00:00+01:00",
         "observed_model_branches": 2,
         "expected_model_branches": 3,
         "model_branch_coverage": 0.667,
         "coverage_sufficient": true,
-        "inside_median_c": 10.4,
-        "inside_q25_c": 10.0,
-        "inside_q75_c": 10.8,
-        "inside_min_scenario_c": 9.7,
+        "inside_median_c": 10.3,
+        "inside_q25_c": 9.9,
+        "inside_q75_c": 10.7,
+        "inside_min_scenario_c": 9.6,
         "inside_max_scenario_c": 10.9,
         "outside_model_median_c": 5.7,
         "scenario_count": 6
@@ -310,7 +310,7 @@
     },
     "steady_state_maintenance_24h": {
       "horizon_hours": 24,
-      "start_timestamp_local": "2026-12-23T20:21:01+01:00",
+      "start_timestamp_local": "2026-12-23T21:01:00+01:00",
       "weather_models": [
         "chmi",
         "dwd",
@@ -318,34 +318,34 @@
       ],
       "degree_hours_by_model": {
         "dwd": {
-          "degree_hours_kh": 52.33,
+          "degree_hours_kh": 51.27,
           "covered_hours": 24.0
         },
         "chmi": {
-          "degree_hours_kh": 64.17,
+          "degree_hours_kh": 62.31,
           "covered_hours": 24.0
         },
         "ec": {
-          "degree_hours_kh": 67.19,
+          "degree_hours_kh": 66.28,
           "covered_hours": 24.0
         }
       },
-      "degree_hours_median_kh": 64.17,
+      "degree_hours_median_kh": 62.31,
       "electricity_kwh": {
-        "low": 9.1,
-        "central": 14.9,
-        "high": 23.3
+        "low": 8.9,
+        "central": 14.4,
+        "high": 23.0
       },
       "incremental_cost_czk": {
-        "low": 40.0,
-        "central": 65.0,
-        "high": 103.0
+        "low": 39.0,
+        "central": 63.0,
+        "high": 101.0
       },
       "scope": "steady-state reference energy to maintain approximately 7.0 °C over 24 h after the house is already in the tempering band; not actual next-24h consumption and not direct metering"
     },
     "forecast_next_24h": {
       "horizon_hours": 24,
-      "start_timestamp_local": "2026-12-23T20:21:01+01:00",
+      "start_timestamp_local": "2026-12-23T21:01:00+01:00",
       "weather_models": [
         "chmi",
         "dwd",
@@ -353,34 +353,34 @@
       ],
       "degree_hours_by_model": {
         "dwd": {
-          "degree_hours_kh": 52.33,
+          "degree_hours_kh": 51.27,
           "covered_hours": 24.0
         },
         "chmi": {
-          "degree_hours_kh": 64.17,
+          "degree_hours_kh": 62.31,
           "covered_hours": 24.0
         },
         "ec": {
-          "degree_hours_kh": 67.19,
+          "degree_hours_kh": 66.28,
           "covered_hours": 24.0
         }
       },
-      "degree_hours_median_kh": 64.17,
+      "degree_hours_median_kh": 62.31,
       "electricity_kwh": {
-        "low": 9.1,
-        "central": 14.9,
-        "high": 23.3
+        "low": 8.9,
+        "central": 14.4,
+        "high": 23.0
       },
       "incremental_cost_czk": {
-        "low": 40.0,
-        "central": 65.0,
-        "high": 103.0
+        "low": 39.0,
+        "central": 63.0,
+        "high": 101.0
       },
       "scope": "steady-state reference energy to maintain approximately 7.0 °C over 24 h after the house is already in the tempering band; not actual next-24h consumption and not direct metering"
     },
     "actual_tempering_need_next_24h": {
       "horizon_hours": 24,
-      "inside_now_c": 12.0,
+      "inside_now_c": 11.9,
       "lower_switch_c": 6.0,
       "upper_switch_c": 8.0,
       "forecast_min_outside_c": 1.4,
@@ -422,9 +422,9 @@
       "segments": [
         {
           "tariff": "NT",
-          "start_local": "2026-12-23T20:21:01+01:00",
+          "start_local": "2026-12-23T21:01:00+01:00",
           "end_local": "2026-12-24T00:00:00+01:00",
-          "hours": 3.65
+          "hours": 2.983
         },
         {
           "tariff": "NT",
@@ -477,8 +477,8 @@
         {
           "tariff": "NT",
           "start_local": "2026-12-24T19:40:00+01:00",
-          "end_local": "2026-12-24T20:21:01+01:00",
-          "hours": 0.684
+          "end_local": "2026-12-24T21:01:00+01:00",
+          "hours": 1.35
         }
       ],
       "note": "The current CEZ DIP export is used as the HDO availability schedule and public CEZ sources are checked daily for changes. HDO timing is an input to tempering scheduling; it does not change the total heat-loss estimate by itself."
