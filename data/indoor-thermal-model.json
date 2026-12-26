@@ -1,6 +1,6 @@
 {
   "schema": 9,
-  "generated_at": "2026-12-26T15:53:43.105874Z",
+  "generated_at": "2026-12-26T15:54:15.640999Z",
   "status": "preliminary_learning",
   "validated_for_heating_control": false,
   "prediction_ready": true,
@@ -8,13 +8,13 @@
   "dp2_used_as_heating_state": false,
   "analysis_window_hours": 6,
   "fit_basis": "nighttime windows",
-  "coverage_days": 98.69,
+  "coverage_days": 98.81,
   "indoor_raw_points": 35384,
   "indoor_history_first_timestamp": "2026-09-25T24:00:00",
   "indoor_history_last_timestamp": "2026-12-26T16:47:33+01:00",
   "indoor_30m_bins": 4701,
-  "weather_30m_bins": 6163,
-  "paired_candidate_bins": 4690,
+  "weather_30m_bins": 6169,
+  "paired_candidate_bins": 4696,
   "fit_samples": 95,
   "all_accepted_windows": 173,
   "night_windows": 95,
@@ -25,30 +25,30 @@
       "last_sample_at": "2026-12-26T16:47:33+01:00",
       "expected_interval_minutes": 30,
       "stale": false,
-      "observed_count": 4694,
-      "expected_count": 4738,
+      "observed_count": 4700,
+      "expected_count": 4744,
       "coverage": 0.991,
       "largest_gap_minutes": 480.0,
       "sufficient": false
     },
     "outdoor_30m": {
       "source": "DWD Sohland preferred / CHMI Varnsdorf fallback",
-      "last_sample_at": "2026-12-26T13:00:00+01:00",
+      "last_sample_at": "2026-12-26T16:00:00+01:00",
       "expected_interval_minutes": 30,
-      "stale": true,
-      "observed_count": 4734,
-      "expected_count": 4738,
+      "stale": false,
+      "observed_count": 4740,
+      "expected_count": 4744,
       "coverage": 0.999,
       "largest_gap_minutes": 120.0,
       "sufficient": false
     },
     "paired_training_30m": {
       "source": "intersection of indoor/outdoor modelling buckets",
-      "last_sample_at": "2026-12-26T13:00:00+01:00",
+      "last_sample_at": "2026-12-26T16:00:00+01:00",
       "expected_interval_minutes": 30,
       "stale": false,
-      "observed_count": 4690,
-      "expected_count": 4738,
+      "observed_count": 4696,
+      "expected_count": 4744,
       "coverage": 0.99,
       "largest_gap_minutes": 480.0,
       "sufficient": false
@@ -65,7 +65,7 @@
     "ok": true,
     "temperature_c": 9.5,
     "observed_at_utc": "2026-12-26T15:47:33Z",
-    "age_minutes": 6.166666666666667,
+    "age_minutes": 6.7,
     "max_age_minutes": 20,
     "device_offline": false,
     "collector_stage": "completed",
@@ -74,39 +74,30 @@
   "weather_sources": {
     "preferred_training_temperature": "DWD Sohland/Spree when available; ČHMÚ Varnsdorf fallback",
     "current_temperature_selection": {
-      "ok": false,
-      "temperature_c": null,
-      "source": null,
-      "station": null,
-      "observed_at_utc": null,
-      "age_minutes": null,
+      "ok": true,
+      "temperature_c": 7.1,
+      "source": "DWD Sohland",
+      "station": "Sohland/Spree",
+      "observed_at_utc": "2026-12-26T15:20:00Z",
+      "age_minutes": 34.3,
       "max_age_minutes": 120.0,
-      "fallback_used": null,
+      "fallback_used": false,
       "candidates": [
         {
           "source": "DWD Sohland",
           "station": "Sohland/Spree",
-          "temperature_c": 8.0,
-          "observed_at_utc": "2026-12-26T12:20:00Z",
-          "age_minutes": 213.7,
-          "fresh": false
-        },
-        {
-          "source": "ČHMÚ Varnsdorf",
-          "station": "Varnsdorf",
-          "temperature_c": 8.7,
-          "observed_at_utc": "2026-12-26T11:50:00Z",
-          "age_minutes": 243.7,
-          "fresh": false
+          "temperature_c": 7.1,
+          "observed_at_utc": "2026-12-26T15:20:00Z",
+          "age_minutes": 34.3,
+          "fresh": true
         }
-      ],
-      "reason": "No preferred/fallback outdoor observation is fresh enough for a current thermal-rate estimate."
+      ]
     },
     "current_temperature_max_age_minutes": 120.0,
     "DWD_Sohland_distance_km": 4.89,
     "CHMI_Varnsdorf_distance_km": 16.76,
     "bin_counts": {
-      "DWD Sohland": 6163,
+      "DWD Sohland": 6169,
       "ČHMÚ Varnsdorf": 0
     },
     "dwd_archives": [
@@ -183,7 +174,18 @@
     "production_fit_unchanged": true,
     "note": "Shadow diagnostics never feed the public passive forecast or heating decisions."
   },
-  "current_passive_estimate": null,
+  "current_passive_estimate": {
+    "inside_c": 9.5,
+    "outside_c": 7.1,
+    "outside_source": "DWD Sohland",
+    "outside_station": "Sohland/Spree",
+    "outside_observed_at_utc": "2026-12-26T15:20:00Z",
+    "outside_age_minutes": 34.3,
+    "outside_fallback_used": false,
+    "inside_minus_outside_c": 2.4,
+    "passive_fit_rate_c_per_h": -0.01,
+    "note": "passive nighttime loss estimate from a freshness-gated outdoor observation; not a heating-control command"
+  },
   "passive_forecast": {
     "mode": "no_active_heating",
     "start_timestamp_local": "2026-12-26T16:47:33+01:00",
