@@ -1,8 +1,8 @@
 {
   "ok": true,
   "quality_status": "exploratory_not_causal",
-  "computed_at": "2026-12-20T17:30:22.607365+00:00",
-  "scene_count": 15,
+  "computed_at": "2026-12-27T18:14:54.779422+00:00",
+  "scene_count": 16,
   "zones_version": "nove-hrabeci-landscape-zones-v0.5",
   "method_note": "Exploratory relationships from 10 seasonal Sentinel scenes. Phenology, land cover and other confounders remain; correlations are not causal validation.",
   "terrain_scores": {
@@ -30,86 +30,86 @@
   "correlations": {
     "NH-OPEN-01": {
       "rain_7d_vs_ndmi": {
-        "n": 14,
-        "pearson_r": -0.15,
-        "spearman_rho": -0.363
+        "n": 15,
+        "pearson_r": -0.149,
+        "spearman_rho": -0.377
       },
       "rain_14d_vs_ndmi": {
-        "n": 14,
-        "pearson_r": -0.23,
-        "spearman_rho": -0.367
+        "n": 15,
+        "pearson_r": -0.191,
+        "spearman_rho": -0.339
       },
       "rain_30d_vs_ndmi": {
-        "n": 14,
-        "pearson_r": -0.209,
-        "spearman_rho": -0.347
+        "n": 15,
+        "pearson_r": -0.191,
+        "spearman_rho": -0.337
       }
     },
     "NH-FOREST-01": {
       "rain_7d_vs_ndmi": {
-        "n": 14,
-        "pearson_r": 0.349,
-        "spearman_rho": 0.539
+        "n": 15,
+        "pearson_r": 0.35,
+        "spearman_rho": 0.543
       },
       "rain_14d_vs_ndmi": {
-        "n": 14,
-        "pearson_r": 0.292,
-        "spearman_rho": 0.24
+        "n": 15,
+        "pearson_r": 0.219,
+        "spearman_rho": 0.079
       },
       "rain_30d_vs_ndmi": {
-        "n": 14,
-        "pearson_r": 0.624,
-        "spearman_rho": 0.545
+        "n": 15,
+        "pearson_r": 0.544,
+        "spearman_rho": 0.373
       }
     },
     "NH-RIDGE-01": {
       "rain_7d_vs_ndmi": {
-        "n": 15,
-        "pearson_r": 0.369,
-        "spearman_rho": 0.279
+        "n": 16,
+        "pearson_r": 0.38,
+        "spearman_rho": 0.28
       },
       "rain_14d_vs_ndmi": {
-        "n": 15,
-        "pearson_r": 0.457,
-        "spearman_rho": 0.379
+        "n": 16,
+        "pearson_r": 0.185,
+        "spearman_rho": 0.226
       },
       "rain_30d_vs_ndmi": {
-        "n": 15,
-        "pearson_r": 0.749,
-        "spearman_rho": 0.674
+        "n": 16,
+        "pearson_r": 0.513,
+        "spearman_rho": 0.522
       }
     },
     "NH-VALLEY-01": {
       "rain_7d_vs_ndmi": {
-        "n": 13,
-        "pearson_r": 0.316,
-        "spearman_rho": 0.116
+        "n": 14,
+        "pearson_r": 0.324,
+        "spearman_rho": 0.125
       },
       "rain_14d_vs_ndmi": {
-        "n": 13,
-        "pearson_r": 0.075,
-        "spearman_rho": 0.099
+        "n": 14,
+        "pearson_r": -0.036,
+        "spearman_rho": -0.037
       },
       "rain_30d_vs_ndmi": {
-        "n": 13,
-        "pearson_r": 0.352,
-        "spearman_rho": 0.421
+        "n": 14,
+        "pearson_r": 0.237,
+        "spearman_rho": 0.242
       }
     }
   },
   "contrasts": {
     "valley_minus_ridge": {
-      "valid_scenes": 13,
-      "positive_scenes": 12,
-      "positive_fraction": 0.923,
-      "median_ndmi_difference": 0.129,
-      "mean_ndmi_difference": 0.145
+      "valid_scenes": 14,
+      "positive_scenes": 13,
+      "positive_fraction": 0.929,
+      "median_ndmi_difference": 0.138,
+      "mean_ndmi_difference": 0.147
     },
     "forest_minus_open": {
-      "valid_scenes": 14,
-      "positive_scenes": 9,
-      "positive_fraction": 0.643,
-      "median_ndmi_difference": 0.074,
+      "valid_scenes": 15,
+      "positive_scenes": 10,
+      "positive_fraction": 0.667,
+      "median_ndmi_difference": 0.071,
       "mean_ndmi_difference": 0.06
     },
     "dry_vs_wet_thirds_by_rain14d": {
@@ -118,8 +118,8 @@
         15.1
       ],
       "wet_rain14d_range_mm": [
-        27.2,
-        77.4
+        30.0,
+        91.3
       ],
       "dry_valley_minus_ridge": {
         "n": 5,
@@ -127,9 +127,9 @@
         "mean": 0.166
       },
       "wet_valley_minus_ridge": {
-        "n": 4,
-        "median": 0.193,
-        "mean": 0.144
+        "n": 5,
+        "median": 0.177,
+        "mean": 0.15
       },
       "dry_forest_minus_open": {
         "n": 5,
@@ -138,8 +138,8 @@
       },
       "wet_forest_minus_open": {
         "n": 5,
-        "median": 0.112,
-        "mean": 0.133
+        "median": 0.089,
+        "mean": 0.101
       }
     }
   },
@@ -563,6 +563,34 @@
       },
       "valley_minus_ridge_ndmi": 0.2411,
       "forest_minus_open_ndmi": 0.0769
+    },
+    {
+      "scene_id": "S2C_T33UVS_20261223T101452_L2A",
+      "scene_datetime": "2026-12-23T10:16:38.382000Z",
+      "quality_status": "valid",
+      "rain_7d_mm": 5.9,
+      "rain_14d_mm": 91.3,
+      "rain_30d_mm": 100.2,
+      "zones": {
+        "NH-OPEN-01": {
+          "ndmi": 0.2302,
+          "ndvi": 0.5886
+        },
+        "NH-FOREST-01": {
+          "ndmi": 0.2894,
+          "ndvi": 0.5688
+        },
+        "NH-RIDGE-01": {
+          "ndmi": -0.0358,
+          "ndvi": 0.2495
+        },
+        "NH-VALLEY-01": {
+          "ndmi": 0.1409,
+          "ndvi": 0.4725
+        }
+      },
+      "valley_minus_ridge_ndmi": 0.1767,
+      "forest_minus_open_ndmi": 0.0592
     }
   ],
   "next_step": "Increase comparable open-land sampling zones and continue the time series; then test terrain wetness/drying scores within the same land-cover class rather than across mixed surfaces."
