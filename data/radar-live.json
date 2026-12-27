@@ -1,39 +1,25 @@
 {
   "schema": 1,
-  "computed_at_utc": "2026-12-27T02:04:31.824354Z",
+  "computed_at_utc": "2026-12-27T02:19:21.548801Z",
   "location": {
     "lat": 51.0162,
     "lon": 14.4398
   },
-  "status": "motion_uncertain",
+  "status": "no_reliable_motion",
   "confidence": "low",
   "eta_min": null,
   "relation": "pohyb_neurcity",
-  "note": "Pohyb je zatím příliš proměnlivý; ETA se nezobrazuje.",
-  "nearest_precip_km": 70.0,
-  "motion": {
-    "bearing_deg": 180.0,
-    "compass": "J",
-    "speed_kmh": 0.0,
-    "pair_count": 3,
-    "angle_spread_deg": 90.0,
-    "speed_spread_px_min": 0.0,
-    "phase_peak_ratio_median": 1.589
-  },
+  "note": "Radar je načtený, ale zatím není dost stabilních dvojic snímků pro spolehlivý pohyb.",
+  "motion": null,
   "frames": {
     "count": 6,
-    "first_unix": 1798333800,
-    "latest_unix": 1798336800
+    "first_unix": 1798334400,
+    "latest_unix": 1798337400
   },
   "diagnostics": {
     "source_frames": 6,
     "usable_frames": 6,
     "frame_tiles": [
-      {
-        "time": 1798333800,
-        "good_tiles": 9,
-        "failed_tiles": 0
-      },
       {
         "time": 1798334400,
         "good_tiles": 9,
@@ -58,7 +44,13 @@
         "time": 1798336800,
         "good_tiles": 9,
         "failed_tiles": 0
+      },
+      {
+        "time": 1798337400,
+        "good_tiles": 9,
+        "failed_tiles": 0
       }
-    ]
+    ],
+    "motion_pairs": 2
   }
 }
