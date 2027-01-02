@@ -5,17 +5,19 @@
     "lat": 51.0162,
     "lon": 14.4398
   },
-  "computed_at_local": "2027-01-02T08:24:13.966717+01:00",
+  "computed_at_local": "2027-01-02T15:43:37.564406+01:00",
   "alerts": [
     {
       "id": "storm",
       "name": "Bouřky",
       "icon": "⛈️",
-      "level": "green",
-      "rank": 0,
-      "headline": "bez lokálního signálu",
+      "level": "orange",
+      "rank": 2,
+      "headline": "výrazné riziko",
       "reasons": [
-        "radar/modely nyní nedávají silný lokální signál"
+        "radarový nowcast: srážkový systém míří k lokalitě, vzdálenost 0.4 km",
+        "radarový nowcast: aktivní systém do 0.4 km, ETA ~0 min",
+        "radarové nowcasty se rozcházejí: RainViewer míří k NH, ČHMÚ COTREC nepotvrzuje podobný příchod do 60 min"
       ],
       "confidence": "medium"
     },
@@ -35,11 +37,11 @@
       "id": "wind",
       "name": "Silný vítr",
       "icon": "🌬️",
-      "level": "orange",
-      "rank": 2,
-      "headline": "silný vítr",
+      "level": "yellow",
+      "rank": 1,
+      "headline": "zesílený vítr",
       "reasons": [
-        "modelový konsenzus nárazů do 12 h ~62 km/h"
+        "modelový konsenzus nárazů do 12 h ~48 km/h"
       ],
       "confidence": "medium"
     },
@@ -65,7 +67,7 @@
       "rank": 0,
       "headline": "bez zvýšeného rizika",
       "reasons": [
-        "modelový konsenzus maxima do 12 h ~2.7 °C"
+        "modelový konsenzus maxima do 12 h ~2.5 °C"
       ],
       "confidence": "medium"
     },
@@ -73,11 +75,11 @@
       "id": "frost",
       "name": "Mráz",
       "icon": "❄️",
-      "level": "yellow",
-      "rank": 1,
-      "headline": "pozor na chlad",
+      "level": "orange",
+      "rank": 2,
+      "headline": "riziko mrazu",
       "reasons": [
-        "nejnižší modelový scénář do 12 h ~0.5 °C"
+        "nejnižší modelový scénář do 12 h ~-1.2 °C"
       ],
       "confidence": "medium",
       "note": "Později se práh upraví podle lokální chladové predispozice NH-REF."
@@ -88,48 +90,48 @@
       {
         "name": "ICON-D2",
         "ok": true,
-        "max_temp_12h": 2.7,
-        "min_temp_12h": 0.7,
-        "max_precip_1h_12h": 0.3,
-        "precip_sum_6h": 0.5,
-        "max_gust_12h": 49.0,
+        "max_temp_12h": 2.5,
+        "min_temp_12h": -0.2,
+        "max_precip_1h_12h": 0.4,
+        "precip_sum_6h": 0.7000000000000001,
+        "max_gust_12h": 32.0,
         "max_cape_12h": 10.0
       },
       {
         "name": "ALADIN",
         "ok": true,
-        "max_temp_12h": 2.2,
-        "min_temp_12h": 0.5,
-        "max_precip_1h_12h": 0.5,
-        "precip_sum_6h": 2.2,
-        "max_gust_12h": 60.1,
-        "max_cape_12h": 60.0
+        "max_temp_12h": 2.0,
+        "min_temp_12h": -1.1,
+        "max_precip_1h_12h": 0.0,
+        "precip_sum_6h": 0.0,
+        "max_gust_12h": 40.3,
+        "max_cape_12h": 50.0
       },
       {
         "name": "ECMWF",
         "ok": true,
-        "max_temp_12h": 2.1,
-        "min_temp_12h": 0.7,
-        "max_precip_1h_12h": 0.13,
-        "precip_sum_6h": 0.6000000000000001,
-        "max_gust_12h": 61.6,
+        "max_temp_12h": 1.7,
+        "min_temp_12h": -1.2,
+        "max_precip_1h_12h": 0.03,
+        "precip_sum_6h": 0.06,
+        "max_gust_12h": 47.5,
         "max_cape_12h": 10.0
       }
     ],
     "rain": {
       "rain_7d_mm": 25.3,
-      "rain_14d_mm": 50.8,
-      "rain_30d_mm": 120.7,
-      "latest_observation_utc": "2027-01-02T06:50:00+00:00",
+      "rain_14d_mm": 51.3,
+      "rain_30d_mm": 121.1,
+      "latest_observation_utc": "2027-01-02T12:50:00+00:00",
       "interval_counts": {
-        "7": 1113,
-        "14": 2085,
-        "30": 4117
+        "7": 1105,
+        "14": 2077,
+        "30": 4109
       },
       "coverage_fraction": {
         "7": 1.0,
         "14": 1.0,
-        "30": 0.953
+        "30": 0.951
       }
     },
     "sentinel": {
@@ -143,56 +145,56 @@
       "ok": true,
       "provider": "RainViewer",
       "latest": {
-        "time_unix": 1798874400,
-        "time_local": "2027-01-02T08:20:00+01:00",
+        "time_unix": 1798900800,
+        "time_local": "2027-01-02T15:40:00+01:00",
         "max_dbz": {
-          "10km": 17,
-          "25km": 22,
-          "50km": 22
+          "10km": 40,
+          "25km": 41,
+          "50km": 41
         },
-        "nearest_35dbz_km": null
+        "nearest_35dbz_km": 4.4
       },
-      "trend_30m": "unknown",
+      "trend_30m": "approaching",
       "frames": [
         {
-          "time_unix": 1798872600,
-          "time_local": "2027-01-02T07:50:00+01:00",
+          "time_unix": 1798899000,
+          "time_local": "2027-01-02T15:10:00+01:00",
           "max_dbz": {
-            "10km": 15,
-            "25km": 21,
-            "50km": 22
+            "10km": -2,
+            "25km": 26,
+            "50km": 34
           },
           "nearest_35dbz_km": null
         },
         {
-          "time_unix": 1798873200,
-          "time_local": "2027-01-02T08:00:00+01:00",
-          "max_dbz": {
-            "10km": 15,
-            "25km": 19,
-            "50km": 28
-          },
-          "nearest_35dbz_km": null
-        },
-        {
-          "time_unix": 1798873800,
-          "time_local": "2027-01-02T08:10:00+01:00",
+          "time_unix": 1798899600,
+          "time_local": "2027-01-02T15:20:00+01:00",
           "max_dbz": {
             "10km": 12,
-            "25km": 20,
-            "50km": 23
+            "25km": 33,
+            "50km": 40
           },
-          "nearest_35dbz_km": null
+          "nearest_35dbz_km": 26.4
         },
         {
-          "time_unix": 1798874400,
-          "time_local": "2027-01-02T08:20:00+01:00",
+          "time_unix": 1798900200,
+          "time_local": "2027-01-02T15:30:00+01:00",
           "max_dbz": {
-            "10km": 17,
-            "25km": 22,
-            "50km": 22
+            "10km": 31,
+            "25km": 35,
+            "50km": 38
           },
-          "nearest_35dbz_km": null
+          "nearest_35dbz_km": 13.3
+        },
+        {
+          "time_unix": 1798900800,
+          "time_local": "2027-01-02T15:40:00+01:00",
+          "max_dbz": {
+            "10km": 40,
+            "25km": 41,
+            "50km": 41
+          },
+          "nearest_35dbz_km": 4.4
         }
       ]
     },
@@ -201,10 +203,10 @@
       "provider": "ČHMÚ CAP",
       "active_for_point": [],
       "inspected_files": [
+        "alert_cap_50_020916.xml",
         "alert_cap_50_010954.xml",
         "alert_cap_50_311019.xml",
-        "alert_cap_50_300910.xml",
-        "alert_cap_50_290859.xml"
+        "alert_cap_50_300910.xml"
       ]
     },
     "lightning": {
@@ -227,7 +229,7 @@
         "lat": 51.0162,
         "lon": 14.4398
       },
-      "computed_at_utc": "2027-01-01T13:55:53.755542+00:00",
+      "computed_at_utc": "2027-01-02T12:37:09.441280+00:00",
       "quality_status": "operational_local_drought_v1",
       "state": {
         "rank": 0,
@@ -243,50 +245,50 @@
       "background": {
         "provider": "Open-Meteo historical Best Match / ERA5-family background",
         "spatial_note": "Background soil-moisture field is kilometre-scale to ~9 km, so Sentinel and terrain layers provide the local refinement.",
-        "period_start": "2025-12-26",
-        "period_end": "2026-12-30",
+        "period_start": "2025-12-27",
+        "period_end": "2026-12-31",
         "data_age_days": 2,
         "windows": {
           "7": {
             "days": 7,
-            "precip_mm": 24.2,
-            "et0_mm": 2.3,
-            "p_minus_et0_mm": 21.9,
+            "precip_mm": 9.3,
+            "et0_mm": 2.9,
+            "p_minus_et0_mm": 6.4,
             "record_days": 7
           },
           "14": {
             "days": 14,
-            "precip_mm": 35.8,
-            "et0_mm": 3.8,
-            "p_minus_et0_mm": 32.0,
+            "precip_mm": 37.3,
+            "et0_mm": 4.4,
+            "p_minus_et0_mm": 32.9,
             "record_days": 14
           },
           "30": {
             "days": 30,
-            "precip_mm": 119.2,
-            "et0_mm": 7.5,
-            "p_minus_et0_mm": 111.7,
+            "precip_mm": 120.7,
+            "et0_mm": 7.8,
+            "p_minus_et0_mm": 112.9,
             "record_days": 30
           }
         },
         "latest_soil": {
-          "surface_m3m3": 0.381,
-          "rootzone_0_100cm_m3m3": 0.353,
-          "surface_percentile_1y": 90.8,
-          "rootzone_percentile_1y": 87.3
+          "surface_m3m3": 0.3805,
+          "rootzone_0_100cm_m3m3": 0.3529,
+          "surface_percentile_1y": 90.3,
+          "rootzone_percentile_1y": 87.0
         }
       },
       "chmi_local_rain": {
-        "latest_observation_utc": "2027-01-01T09:50:00+00:00",
+        "latest_observation_utc": "2027-01-02T10:50:00+00:00",
         "coverage_fraction": {
           "7": 1.0,
           "14": 1.0,
-          "30": 0.944
+          "30": 0.951
         },
         "rain_mm": {
-          "7": 19.5,
-          "14": 44.8,
-          "30": 114.5
+          "7": 25.3,
+          "14": 51.3,
+          "30": 121.2
         }
       },
       "sentinel_local_landscape": {
@@ -317,36 +319,36 @@
     },
     "radar_nowcast": {
       "ok": true,
-      "computed_at_utc": "2027-01-02T07:23:37.015521Z",
+      "computed_at_utc": "2027-01-02T14:43:00.133612Z",
       "age_min": 0.8,
-      "relation": "pohyb_neurcity",
-      "confidence": "medium",
+      "relation": "miri_na_lokalitu",
+      "confidence": "high",
       "nearest_precip_km": 0.4,
-      "eta_min": null,
+      "eta_min": 0.0,
       "motion": {
-        "bearing_deg": 180.0,
-        "compass": "J",
-        "speed_kmh": 0.0,
+        "bearing_deg": 104.0,
+        "compass": "V",
+        "speed_kmh": 57.1,
         "pair_count": 5,
-        "angle_spread_deg": 0.0,
-        "speed_spread_px_min": 0.0,
-        "phase_peak_ratio_median": 1.415
+        "angle_spread_deg": 3.2,
+        "speed_spread_px_min": 0.048,
+        "phase_peak_ratio_median": 1.49
       }
     },
     "chmi_radar": {
       "ok": true,
       "provider": "ČHMÚ OpenData / CZRAD",
       "status": "operational",
-      "computed_at_utc": "2027-01-02T07:24:08.732628Z",
-      "latest_observed_at_utc": "2027-01-02T07:20:00Z",
+      "computed_at_utc": "2027-01-02T14:43:30.482839Z",
+      "latest_observed_at_utc": "2027-01-02T14:40:00Z",
       "max_age_min": 20.0,
       "products": {
         "maxz": {
           "ok": true,
           "product": "maxz",
-          "source_file": "T_PABV23_C_OKPR_20270102072000.hdf",
-          "observed_at_utc": "2027-01-02T07:20:00Z",
-          "age_min": 4.1,
+          "source_file": "T_PABV23_C_OKPR_20270102144000.hdf",
+          "observed_at_utc": "2027-01-02T14:40:00Z",
+          "age_min": 3.5,
           "quantity": "DBZH",
           "grid_shape": [
             378,
@@ -361,20 +363,20 @@
             978.0
           ],
           "metrics": {
-            "max_dbz_7km": null,
-            "max_dbz_10km": null,
-            "max_dbz_25km": 7.5,
-            "max_dbz_50km": 19.0,
+            "max_dbz_7km": 30.5,
+            "max_dbz_10km": 30.5,
+            "max_dbz_25km": 30.5,
+            "max_dbz_50km": 30.5,
             "nearest_35dbz_km": null,
-            "point_dbz": null
+            "point_dbz": -5.0
           }
         },
         "pseudocappi2km": {
           "ok": true,
           "product": "pseudocappi2km",
-          "source_file": "T_PANV23_C_OKPR_20270102072000.hdf",
-          "observed_at_utc": "2027-01-02T07:20:00Z",
-          "age_min": 4.1,
+          "source_file": "T_PANV23_C_OKPR_20270102144000.hdf",
+          "observed_at_utc": "2027-01-02T14:40:00Z",
+          "age_min": 3.5,
           "quantity": "DBZH",
           "grid_shape": [
             378,
@@ -389,12 +391,12 @@
             978.0
           ],
           "metrics": {
-            "max_dbz_7km": null,
-            "max_dbz_10km": null,
-            "max_dbz_25km": 7.5,
-            "max_dbz_50km": 19.0,
+            "max_dbz_7km": 30.5,
+            "max_dbz_10km": 30.5,
+            "max_dbz_25km": 30.5,
+            "max_dbz_50km": 30.5,
             "nearest_35dbz_km": null,
-            "point_dbz": null
+            "point_dbz": -5.0
           }
         }
       }
@@ -402,17 +404,17 @@
     "chmi_radar_forecast": {
       "ok": true,
       "provider": "ČHMÚ OpenData / CZRAD COTREC",
-      "age_min": 4.5,
+      "age_min": 3.9,
       "chmi_arrival_lead_min": null,
       "chmi_strong_arrival_lead_min": null,
-      "peak_dbz_25km_next60": 12.5,
-      "rainviewer_eta_min": null,
-      "agreement": "no_arrival_signal",
+      "peak_dbz_25km_next60": 31.5,
+      "rainviewer_eta_min": 0.0,
+      "agreement": "disagree",
       "eta_difference_min": null,
       "note": "ČHMÚ COTREC je kontrolní extrapolace; při shodě zvyšuje důvěru, při rozporu ji snižuje. Samostatně nepřebíjí přímé měřené radarové varování."
     }
   },
   "method_note": "Deterministic local rules first; AI may explain these outputs but does not invent the warning state. Thresholds will be calibrated against the local archive over time.",
   "safety_note": "This is an experimental local observatory, not a replacement for official emergency warnings.",
-  "_fingerprint": "95dda65769c88a26813522c601bb4c07d34f0986ff36b359fcf5d7322adea3b8"
+  "_fingerprint": "8f47963de2ac343033be3e90629da9adce2eac340b2fdf23fc257b43d83a437a"
 }
