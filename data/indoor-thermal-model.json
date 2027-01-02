@@ -1,6 +1,6 @@
 {
   "schema": 9,
-  "generated_at": "2027-01-02T05:55:01.592190Z",
+  "generated_at": "2027-01-02T06:03:06.657567Z",
   "status": "preliminary_learning",
   "validated_for_heating_control": false,
   "prediction_ready": true,
@@ -8,13 +8,13 @@
   "dp2_used_as_heating_state": false,
   "analysis_window_hours": 6,
   "fit_basis": "nighttime windows",
-  "coverage_days": 105.29,
+  "coverage_days": 105.42,
   "indoor_raw_points": 37766,
   "indoor_history_first_timestamp": "2026-09-25T24:00:00",
   "indoor_history_last_timestamp": "2027-01-02T05:54:33Z",
   "indoor_30m_bins": 5017,
-  "weather_30m_bins": 6480,
-  "paired_candidate_bins": 5007,
+  "weather_30m_bins": 6486,
+  "paired_candidate_bins": 5013,
   "fit_samples": 99,
   "all_accepted_windows": 181,
   "night_windows": 99,
@@ -25,30 +25,30 @@
       "last_sample_at": "2027-01-02T05:54:33Z",
       "expected_interval_minutes": 30,
       "stale": false,
-      "observed_count": 5011,
-      "expected_count": 5055,
+      "observed_count": 5017,
+      "expected_count": 5061,
       "coverage": 0.991,
       "largest_gap_minutes": 480.0,
       "sufficient": false
     },
     "outdoor_30m": {
       "source": "DWD Sohland preferred / CHMI Varnsdorf fallback",
-      "last_sample_at": "2027-01-02T03:30:00+01:00",
+      "last_sample_at": "2027-01-02T06:30:00+01:00",
       "expected_interval_minutes": 30,
-      "stale": true,
-      "observed_count": 5051,
-      "expected_count": 5055,
+      "stale": false,
+      "observed_count": 5057,
+      "expected_count": 5061,
       "coverage": 0.999,
       "largest_gap_minutes": 120.0,
       "sufficient": false
     },
     "paired_training_30m": {
       "source": "intersection of indoor/outdoor modelling buckets",
-      "last_sample_at": "2027-01-02T03:30:00+01:00",
+      "last_sample_at": "2027-01-02T06:30:00+01:00",
       "expected_interval_minutes": 30,
       "stale": false,
-      "observed_count": 5007,
-      "expected_count": 5055,
+      "observed_count": 5013,
+      "expected_count": 5061,
       "coverage": 0.991,
       "largest_gap_minutes": 480.0,
       "sufficient": false
@@ -65,7 +65,7 @@
     "ok": true,
     "temperature_c": 21.7,
     "observed_at_utc": "2027-01-02T05:54:03Z",
-    "age_minutes": 0.9666666666666667,
+    "age_minutes": 9.05,
     "max_age_minutes": 20,
     "device_offline": false,
     "collector_stage": "completed",
@@ -74,39 +74,30 @@
   "weather_sources": {
     "preferred_training_temperature": "DWD Sohland/Spree when available; ČHMÚ Varnsdorf fallback",
     "current_temperature_selection": {
-      "ok": false,
-      "temperature_c": null,
-      "source": null,
-      "station": null,
-      "observed_at_utc": null,
-      "age_minutes": null,
+      "ok": true,
+      "temperature_c": 3.4,
+      "source": "DWD Sohland",
+      "station": "Sohland/Spree",
+      "observed_at_utc": "2027-01-02T05:20:00Z",
+      "age_minutes": 43.1,
       "max_age_minutes": 120.0,
-      "fallback_used": null,
+      "fallback_used": false,
       "candidates": [
         {
           "source": "DWD Sohland",
           "station": "Sohland/Spree",
-          "temperature_c": 4.3,
-          "observed_at_utc": "2027-01-02T02:20:00Z",
-          "age_minutes": 215.0,
-          "fresh": false
-        },
-        {
-          "source": "ČHMÚ Varnsdorf",
-          "station": "Varnsdorf",
-          "temperature_c": 3.9,
-          "observed_at_utc": "2027-01-02T02:50:00Z",
-          "age_minutes": 185.0,
-          "fresh": false
+          "temperature_c": 3.4,
+          "observed_at_utc": "2027-01-02T05:20:00Z",
+          "age_minutes": 43.1,
+          "fresh": true
         }
-      ],
-      "reason": "No preferred/fallback outdoor observation is fresh enough for a current thermal-rate estimate."
+      ]
     },
     "current_temperature_max_age_minutes": 120.0,
     "DWD_Sohland_distance_km": 4.89,
     "CHMI_Varnsdorf_distance_km": 16.76,
     "bin_counts": {
-      "DWD Sohland": 6479,
+      "DWD Sohland": 6485,
       "ČHMÚ Varnsdorf": 1
     },
     "dwd_archives": [
@@ -185,7 +176,18 @@
     "production_fit_unchanged": true,
     "note": "Shadow diagnostics never feed the public passive forecast or heating decisions."
   },
-  "current_passive_estimate": null,
+  "current_passive_estimate": {
+    "inside_c": 21.7,
+    "outside_c": 3.4,
+    "outside_source": "DWD Sohland",
+    "outside_station": "Sohland/Spree",
+    "outside_observed_at_utc": "2027-01-02T05:20:00Z",
+    "outside_age_minutes": 43.1,
+    "outside_fallback_used": false,
+    "inside_minus_outside_c": 18.3,
+    "passive_fit_rate_c_per_h": -0.09,
+    "note": "passive nighttime loss estimate from a freshness-gated outdoor observation; not a heating-control command"
+  },
   "passive_forecast": {
     "mode": "no_active_heating",
     "start_timestamp_local": "2027-01-02T06:54:03+01:00",
@@ -221,7 +223,7 @@
         "inside_q75_c": 20.9,
         "inside_min_scenario_c": 19.9,
         "inside_max_scenario_c": 20.9,
-        "outside_model_median_c": 0.5,
+        "outside_model_median_c": 0.8,
         "scenario_count": 9
       },
       {
@@ -236,7 +238,7 @@
         "inside_q75_c": 20.0,
         "inside_min_scenario_c": 18.2,
         "inside_max_scenario_c": 20.1,
-        "outside_model_median_c": 0.1,
+        "outside_model_median_c": -0.2,
         "scenario_count": 9
       },
       {
@@ -266,7 +268,7 @@
         "inside_q75_c": 18.1,
         "inside_min_scenario_c": 15.2,
         "inside_max_scenario_c": 18.5,
-        "outside_model_median_c": -1.8,
+        "outside_model_median_c": -0.7,
         "scenario_count": 6
       }
     ],
@@ -320,28 +322,28 @@
       ],
       "degree_hours_by_model": {
         "dwd": {
-          "degree_hours_kh": 147.3,
+          "degree_hours_kh": 146.66,
           "covered_hours": 24.0
         },
         "chmi": {
-          "degree_hours_kh": 158.37,
+          "degree_hours_kh": 154.02,
           "covered_hours": 24.0
         },
         "ec": {
-          "degree_hours_kh": 165.15,
+          "degree_hours_kh": 161.96,
           "covered_hours": 24.0
         }
       },
-      "degree_hours_median_kh": 158.37,
+      "degree_hours_median_kh": 154.02,
       "electricity_kwh": {
-        "low": 25.6,
-        "central": 36.7,
-        "high": 57.4
+        "low": 25.5,
+        "central": 35.7,
+        "high": 56.3
       },
       "incremental_cost_czk": {
         "low": 112.0,
-        "central": 161.0,
-        "high": 252.0
+        "central": 157.0,
+        "high": 247.0
       },
       "scope": "steady-state reference energy to maintain approximately 7.0 °C over 24 h after the house is already in the tempering band; not actual next-24h consumption and not direct metering"
     },
@@ -355,28 +357,28 @@
       ],
       "degree_hours_by_model": {
         "dwd": {
-          "degree_hours_kh": 147.3,
+          "degree_hours_kh": 146.66,
           "covered_hours": 24.0
         },
         "chmi": {
-          "degree_hours_kh": 158.37,
+          "degree_hours_kh": 154.02,
           "covered_hours": 24.0
         },
         "ec": {
-          "degree_hours_kh": 165.15,
+          "degree_hours_kh": 161.96,
           "covered_hours": 24.0
         }
       },
-      "degree_hours_median_kh": 158.37,
+      "degree_hours_median_kh": 154.02,
       "electricity_kwh": {
-        "low": 25.6,
-        "central": 36.7,
-        "high": 57.4
+        "low": 25.5,
+        "central": 35.7,
+        "high": 56.3
       },
       "incremental_cost_czk": {
         "low": 112.0,
-        "central": 161.0,
-        "high": 252.0
+        "central": 157.0,
+        "high": 247.0
       },
       "scope": "steady-state reference energy to maintain approximately 7.0 °C over 24 h after the house is already in the tempering band; not actual next-24h consumption and not direct metering"
     },
@@ -385,7 +387,7 @@
       "inside_now_c": 21.7,
       "lower_switch_c": 6.0,
       "upper_switch_c": 8.0,
-      "forecast_min_outside_c": -2.3,
+      "forecast_min_outside_c": -1.9,
       "price_czk_per_kwh": 4.39393,
       "current_setpoint_c": 7.0,
       "configured_tempering_setpoint_c": 7.0,
@@ -489,7 +491,7 @@
       "horizon_hours": 24,
       "longest_vt_block_h": 0.98,
       "conservative_unavailability_h": 1.48,
-      "forecast_min_outside_c": -2.3,
+      "forecast_min_outside_c": -1.9,
       "reference_inside_c": 6.0,
       "passive_drop_during_longest_vt_central_c": 0.06,
       "passive_drop_during_longest_vt_conservative_c": 0.09,
